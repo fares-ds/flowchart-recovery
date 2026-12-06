@@ -1,0 +1,11 @@
+<Carbon Footprint Calculation, advises, Sustainable Agriculture Practices>
+<Carbon Footprint Calculation, calculates, Pollution Control Technology>
+<Climate Modeling, analyzes, Sustainable Agriculture Practices>
+<Coastal Erosion Control, connectedTo, Carbon Footprint Calculation>
+<Ecosystem Restoration, subsidizes, Sustainability Review>
+<Environmental Research, conserves, Waste Water Treatment>
+<Resource Recovery, assesses, Environmental Research>
+<Stormwater Management, connectedTo, Resource Recovery>
+<Sustainability Review, connectedTo, Stormwater Management>
+<Sustainable Agriculture Practices, connectedTo, Coastal Erosion Control>
+<Waste Water Treatment, connectedTo, Climate Modeling>

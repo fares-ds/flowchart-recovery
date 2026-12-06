@@ -1,0 +1,12 @@
+<Data Visualization, conserves, Ocean Modeling>
+<Data Visualization, ecosystems, Underwater Acoustics>
+<Deep_Sea Exploration, connectedTo, Tsunami Prediction>
+<Fisheries Management, studies, Ocean Floor Mapping>
+<Hydrothermal Vent Exploration, connectedTo, Underwater Acoustics>
+<Marine Life Observation, samples, Deep_Sea Exploration>
+<Ocean Floor Mapping, maintains_buoys, Data Visualization>
+<Ocean Renewable Energy, connectedTo, Marine Life Observation>
+<ROV or AUV Operations, temperature, Fisheries Management>
+<Tsunami Prediction, connectedTo, ROV or AUV Operations>
+<Underwater Acoustics, monitors, Ocean Renewable Energy>
+<Underwater Acoustics, processes_images, Ocean Floor Mapping>

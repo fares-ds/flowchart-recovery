@@ -1,0 +1,9 @@
+<Animal Sheltering Consultation, operates, Livestock Disease Prevention>
+<Biosecurity Measures, analyzes, Veterinary Pathology>
+<Biosecurity Measures, diagnoses, Livestock Disease Prevention>
+<Equine Care, connectedTo, Prescription>
+<Livestock Disease Prevention, connectedTo, Microchipping>
+<Prescription, connectedTo, Animal Sheltering Consultation>
+<Vaccination, inspects, Biosecurity Measures>
+<Vaccination, medicates, Animal Sheltering Consultation>
+<Veterinary Pathology, communicates, Equine Care>

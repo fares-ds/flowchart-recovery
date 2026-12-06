@@ -1,0 +1,8 @@
+<Geofencing for Operations, verifies, Sustainability Initiatives>
+<Micro_mobility Management, forecasts, Route Optimization>
+<Parking Integration, connectedTo, Platform Development>
+<Policy Advocacy for Shared Mobility, routes, Micro_mobility Management>
+<Route Optimization, connectedTo, Parking Integration>
+<Supply_Demand Balancing, connectedTo, Parking Integration>
+<Supply_Demand Balancing, insures, Geofencing for Operations>
+<Sustainability Initiatives, cleans, Policy Advocacy for Shared Mobility>

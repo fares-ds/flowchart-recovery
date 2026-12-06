@@ -1,0 +1,13 @@
+<Account Closure, connectedTo, Financial Reporting>
+<Account Closure, consults, Loan Processing>
+<Credit Scoring, connectedTo, Portfolio Management>
+<Financial Reporting, connectedTo, Fraud Check>
+<Financial Reporting, connectedTo, IPO Launch>
+<Fraud Check, forecasts, Income Verification>
+<IPO Launch, connectedTo, Loan Processing>
+<Income Verification, connectedTo, Merger and Acquisition>
+<Interest Calculation, mitigates, Fraud Check>
+<KYC Validation, assesses, Credit Scoring>
+<Loan Processing, connectedTo, KYC Validation>
+<Merger and Acquisition, connectedTo, Risk Assessment>
+<Risk Assessment, adjudicates, Account Closure>

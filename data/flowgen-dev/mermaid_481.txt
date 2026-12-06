@@ -1,0 +1,10 @@
+<Dashboard Creation, stores, Time Series Forecasting>
+<Data Pipeline Development, pipelines, Text Analytics>
+<ETL Process Management, connectedTo, Risk Analytics>
+<Marketing Campaign Analysis, connectedTo, Web Analytics>
+<Operational Efficiency Metrics, connectedTo, Data Pipeline Development>
+<Report Generation, connectedTo, Dashboard Creation>
+<Report Generation, connectedTo, Marketing Campaign Analysis>
+<Risk Analytics, optimizes, Operational Efficiency Metrics>
+<Time Series Forecasting, connectedTo, Report Generation>
+<Web Analytics, visualizes, ETL Process Management>

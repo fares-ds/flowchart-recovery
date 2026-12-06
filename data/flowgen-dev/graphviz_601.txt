@@ -1,0 +1,10 @@
+<Campaign Management, connectedTo, User_Generated Content Curation>
+<Customer Service on Social Media, connectedTo, Paid Social Media Advertising>
+<Customer Service on Social Media, creates content, Crisis Communication Plan>
+<Direct Messaging Strategy, connectedTo, Reach and Impressions Tracking>
+<Engagement Rate Calculation, builds reputation, Campaign Management>
+<Link_in_Bio Optimization, cross_promotes content, Direct Messaging Strategy>
+<Link_in_Bio Optimization, supports customers, Paid Social Media Advertising>
+<Paid Social Media Advertising, develops brand voice, Crisis Communication Plan>
+<Reach and Impressions Tracking, selects platforms, Customer Service on Social Media>
+<User_Generated Content Curation, connectedTo, Link_in_Bio Optimization>

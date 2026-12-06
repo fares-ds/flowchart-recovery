@@ -1,0 +1,87 @@
+{
+  "dataset_url": "https://huggingface.co/datasets/Anonymous112233/FlowGen",
+  "revision": "61803d14034df2dc26e6c70b1f89606f33cc0e9c",
+  "split": "train",
+  "samples": [
+    {
+      "id": "mermaid_1",
+      "renderer": "mermaid",
+      "difficulty": "easy",
+      "image": "mermaid_1.png",
+      "triples": "mermaid_1.txt",
+      "source_stem": "train/mermaid/easy/mermaid_1",
+      "image_sha256": "e27fe75e50f634bc7cddba4b263ddb3896903d14308a89c66e6becb1e6af8460",
+      "triples_sha256": "017525dbdf2be3be0edbaeef99ba2bac418d60d283e0c7ea6c7f82c65ea15239"
+    },
+    {
+      "id": "mermaid_241",
+      "renderer": "mermaid",
+      "difficulty": "easy",
+      "image": "mermaid_241.png",
+      "triples": "mermaid_241.txt",
+      "source_stem": "train/mermaid/easy/mermaid_241",
+      "image_sha256": "1be4e580916e8dc384307e48121dc7b360952542faea82e4d49d0f7d08390e64",
+      "triples_sha256": "a2a4dad852ab8515742c2785650fadc2f74051dc7fc16c8478cc76e7f0f4a709"
+    },
+    {
+      "id": "mermaid_481",
+      "renderer": "mermaid",
+      "difficulty": "easy",
+      "image": "mermaid_481.png",
+      "triples": "mermaid_481.txt",
+      "source_stem": "train/mermaid/easy/mermaid_481",
+      "image_sha256": "cdad3028f4f96910293c8e5baf219d918b432fa2dd25fcbb28f0b7f19fd5a010",
+      "triples_sha256": "ab5acf687f1640e4606a525a23ad0f1ca07f9d71bb8b9b10bd7fe49f0ecbccf2"
+    },
+    {
+      "id": "mermaid_721",
+      "renderer": "mermaid",
+      "difficulty": "easy",
+      "image": "mermaid_721.png",
+      "triples": "mermaid_721.txt",
+      "source_stem": "train/mermaid/easy/mermaid_721",
+      "image_sha256": "c7c68871a1ac4e8f0ffef13ef25c4971531bfa4c9c7ded151e58505016abc276",
+      "triples_sha256": "9abc41c65cc4d499346455c6095505659238f22949f4fcacc0f1f27bfaeb1c07"
+    },
+    {
+      "id": "graphviz_121",
+      "renderer": "graphviz",
+      "difficulty": "easy",
+      "image": "graphviz_121.png",
+      "triples": "graphviz_121.txt",
+      "source_stem": "train/graphviz/easy/graphviz_121",
+      "image_sha256": "a76950d5dc446c96bfe8f94b5da17ea4c99a5e19bafb76b17a92b5b74c80e3af",
+      "triples_sha256": "bcb8aa850cebed840b2df6b20aaff83239cc975001a01db9329a6b1391d2168c"
+    },
+    {
+      "id": "graphviz_361",
+      "renderer": "graphviz",
+      "difficulty": "easy",
+      "image": "graphviz_361.png",
+      "triples": "graphviz_361.txt",
+      "source_stem": "train/graphviz/easy/graphviz_361",
+      "image_sha256": "92589f69ce6f0ac25af6fd6280856623a6e517afb5e384a8de5b387c683d98d4",
+      "triples_sha256": "5261a1456f6a09c0a0e4a71bd60966abfbb965488745d0ae0b86c3f0e39dd9fe"
+    },
+    {
+      "id": "graphviz_601",
+      "renderer": "graphviz",
+      "difficulty": "easy",
+      "image": "graphviz_601.png",
+      "triples": "graphviz_601.txt",
+      "source_stem": "train/graphviz/easy/graphviz_601",
+      "image_sha256": "946c77d01fad589621416a77ba45a26fc7aed71c9f7ef36d3faa26ec1af63a94",
+      "triples_sha256": "52a3868cff2914191c8f107c9fb0e02ab1a2b27414bc61707448a8004d3a56d0"
+    },
+    {
+      "id": "graphviz_841",
+      "renderer": "graphviz",
+      "difficulty": "easy",
+      "image": "graphviz_841.png",
+      "triples": "graphviz_841.txt",
+      "source_stem": "train/graphviz/easy/graphviz_841",
+      "image_sha256": "96de00f64fb6da1f97e36f995bf93613b1e16a6c4668c0e505a34405aae811d7",
+      "triples_sha256": "65fc71ddddaa7a90bddd4be59075068fc4699636d9a073bb970221ac5b33d4e8"
+    }
+  ]
+}
