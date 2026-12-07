@@ -6,9 +6,14 @@ Turn a flowchart from a process manual or runbook into editable Mermaid and grap
 
 ## Watch a recovery
 
-[![Watch a flowchart screenshot become an editable Mermaid diagram](docs/media/flowchart-recovery-preview.jpg)](docs/media/flowchart-recovery.mp4)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/flowchart-recovery-preview.jpg">
+  <img src="docs/media/flowchart-recovery.gif" alt="A flowchart screenshot is uploaded, recovered as Mermaid, edited from a vertical to a horizontal layout, and downloaded.">
+</picture>
 
-This 22-second GLM-OCR recording on an Apple GPU shows a real upload, a Mermaid layout edit, and the download. On the same FlowGen screenshot in Docker, all four engines read all eight node labels exactly, and the shared tracer recovered all nine directed arrows. [Watch the recording (MP4)](docs/media/flowchart-recovery.mp4) · [Original image](data/flowgen-dev/graphviz_361.png) · [Traced arrows](data/connector-study/example-routes.png) · [Accuracy on 60 diagrams and a failure case](data/connector-study/README.md)
+[Full-resolution recording (MP4, 22 seconds)](docs/media/flowchart-recovery.mp4)
+
+The demo uses GLM-OCR on an Apple GPU. On this FlowGen screenshot in Docker, all four OCR engines read all eight node labels exactly, and the shared tracer recovered all nine directed arrows. [Original image](data/flowgen-dev/graphviz_361.png) · [Traced arrows](data/connector-study/example-routes.png) · [Accuracy on 60 diagrams and a failure case](data/connector-study/README.md)
 
 ## Run the UI and API with Docker
 
