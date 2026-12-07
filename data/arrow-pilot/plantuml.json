@@ -1,0 +1,61 @@
+{
+  "train/plantuml/easy/plantuml_846": {
+    "width": 4096, "height": 196,
+    "nodes": [
+      {"id": "n1", "label": "Chemical Oceanography", "box": [1680, 7, 1893, 54]},
+      {"id": "n2", "label": "Satellite Oceanography", "box": [2159, 7, 2345, 53]},
+      {"id": "n3", "label": "Marine Ecosystem Health", "box": [2828, 78, 3027, 124]},
+      {"id": "n4", "label": "Acoustic Oceanography", "box": [2568, 79, 2773, 130]},
+      {"id": "n5", "label": "Ocean Acidification Research", "box": [1160, 88, 1386, 125]},
+      {"id": "n6", "label": "Marine Protected Area Planning", "box": [7, 125, 269, 172]},
+      {"id": "n7", "label": "Ocean Floor Mapping", "box": [382, 125, 572, 172]},
+      {"id": "n8", "label": "Ocean Data Archiving", "box": [855, 125, 1048, 172]},
+      {"id": "n9", "label": "Buoy Deployment", "box": [3454, 135, 3612, 185]},
+      {"id": "n10", "label": "Marine Biodiversity Assessment", "box": [3671, 137, 3925, 177]},
+      {"id": "n11", "label": "Hydrothermal Vent Exploration", "box": [3985, 137, 4096, 177]},
+      {"id": "n12", "label": "Ocean Carbon Cycle", "box": [3087, 134, 3270, 181]}
+    ]
+  },
+  "train/plantuml/medium/plantuml_446": {
+    "width": 3708, "height": 235,
+    "nodes": [
+      {"id": "n1", "label": "Wearable AR Devices", "box": [1380, 41, 1561, 97]},
+      {"id": "n2", "label": "User Experience Testing", "box": [1621, 43, 1833, 91]},
+      {"id": "n3", "label": "Environment Mapping", "box": [1021, 53, 1196, 91]},
+      {"id": "n4", "label": "Immersive Storytelling", "box": [2075, 44, 2275, 92]},
+      {"id": "n5", "label": "Facial Recognition in AR or VR", "box": [2461, 110, 2693, 148]},
+      {"id": "n6", "label": "Architectural Visualization", "box": [2930, 111, 3145, 167]},
+      {"id": "n7", "label": "Eye Tracking", "box": [715, 123, 839, 170]},
+      {"id": "n8", "label": "Headset Development", "box": [3205, 126, 3402, 174]},
+      {"id": "n9", "label": "Hand Tracking and Interaction", "box": [6, 164, 239, 210]},
+      {"id": "n10", "label": "Medical Applications", "box": [3528, 171, 3703, 227]},
+      {"id": "n11", "label": "3D Model Creation", "box": [299, 163, 471, 211]}
+    ]
+  },
+  "train/plantuml/hard/plantuml_759": {
+    "width": 988, "height": 3209,
+    "nodes": [
+      {"id": "n1", "label": "Advocacy Strategy", "box": [382, 42, 544, 80]},
+      {"id": "n2", "label": "Recommendation Formulation", "box": [369, 264, 602, 310]},
+      {"id": "n3", "label": "Implementation Plan Development", "box": [364, 494, 639, 534]},
+      {"id": "n4", "label": "Behavioral Economics in Policy", "box": [6, 718, 253, 773]},
+      {"id": "n5", "label": "Problem Identification", "box": [415, 718, 600, 773]},
+      {"id": "n6", "label": "Monitoring and Evaluation Framework", "box": [359, 959, 666, 1006]},
+      {"id": "n7", "label": "Data Visualization for Policy", "box": [402, 1190, 619, 1227]},
+      {"id": "n8", "label": "Program Design", "box": [442, 1427, 575, 1473]},
+      {"id": "n9", "label": "International Policy Analysis", "box": [397, 1532, 630, 1581]},
+      {"id": "n10", "label": "Budgetary Implications", "box": [253, 1764, 456, 1811]},
+      {"id": "n11", "label": "Criteria Establishment", "box": [561, 1871, 748, 1911]},
+      {"id": "n12", "label": "Ethical Considerations", "box": [561, 2130, 748, 2170]},
+      {"id": "n13", "label": "Policy Evaluation", "box": [376, 2132, 527, 2167]},
+      {"id": "n14", "label": "Risk Assessment", "box": [377, 2246, 525, 2301]},
+      {"id": "n15", "label": "Interagency Coordination", "box": [561, 2250, 780, 2297]},
+      {"id": "n16", "label": "Option Generation", "box": [371, 2361, 531, 2401]},
+      {"id": "n17", "label": "Presentation Skills", "box": [383, 2463, 542, 2503]},
+      {"id": "n18", "label": "Policy Advocacy and Lobbying", "box": [360, 2722, 603, 2762]},
+      {"id": "n19", "label": "Impact Assessment", "box": [451, 2822, 618, 2877]},
+      {"id": "n20", "label": "Non_profit Policy Influence", "box": [520, 2937, 747, 2984]},
+      {"id": "n21", "label": "Policy Simulation Models", "box": [619, 3168, 814, 3205]}
+    ]
+  }
+}

@@ -10,6 +10,19 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 
+def prepare_image(image_path: Path) -> Image.Image:
+    """Return the grayscale input shared by the OCR experiments."""
+    with Image.open(image_path) as source:
+        rgba = ImageOps.exif_transpose(source).convert("RGBA")
+    gray = Image.new("L", rgba.size, color=255)
+    gray.paste(rgba.convert("L"), mask=rgba.getchannel("A"))
+
+    # Enlarge small labels up to 2x and cap the longest side at 2400 pixels.
+    scale = min(2.0, 2400 / max(gray.size))
+    size = tuple(max(1, round(length * scale)) for length in gray.size)
+    return gray.resize(size, Image.Resampling.LANCZOS) if size != gray.size else gray
+
+
 def predict(image_path: Path) -> dict:
     """Read sparse text blocks and connect them in top-to-bottom reading order.
 
@@ -21,16 +34,7 @@ def predict(image_path: Path) -> dict:
     executable = shutil.which("tesseract")
     if executable is None:
         raise RuntimeError("Install Tesseract 5 with English language data and add it to PATH.")
-
-    with Image.open(image_path) as source:
-        rgba = ImageOps.exif_transpose(source).convert("RGBA")
-    gray = Image.new("L", rgba.size, color=255)
-    gray.paste(rgba.convert("L"), mask=rgba.getchannel("A"))
-
-    # Enlarge small labels up to 2x and cap the longest side at 2400 pixels.
-    scale = min(2.0, 2400 / max(gray.size))
-    size = tuple(max(1, round(length * scale)) for length in gray.size)
-    image = gray.resize(size, Image.Resampling.LANCZOS) if size != gray.size else gray
+    image = prepare_image(image_path)
     png = io.BytesIO()
     image.save(png, format="PNG")
     result = subprocess.run(

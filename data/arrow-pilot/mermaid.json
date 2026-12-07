@@ -1,0 +1,420 @@
+{
+  "train/mermaid/easy/mermaid_377": {
+    "width": 614,
+    "height": 1756,
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "Fall Prevention",
+        "box": [
+          245,
+          15,
+          502,
+          92
+        ]
+      },
+      {
+        "id": "n2",
+        "label": "Meal Preparation",
+        "box": [
+          202,
+          235,
+          545,
+          313
+        ]
+      },
+      {
+        "id": "n3",
+        "label": "Personal Care Assistance",
+        "box": [
+          164,
+          409,
+          583,
+          486
+        ]
+      },
+      {
+        "id": "n4",
+        "label": "Speech Therapy",
+        "box": [
+          92,
+          583,
+          370,
+          660
+        ]
+      },
+      {
+        "id": "n5",
+        "label": "Dementia Care",
+        "box": [
+          96,
+          756,
+          367,
+          834
+        ]
+      },
+      {
+        "id": "n6",
+        "label": "Palliative Care",
+        "box": [
+          72,
+          977,
+          391,
+          1083
+        ]
+      },
+      {
+        "id": "n7",
+        "label": "Elder Abuse Prevention",
+        "box": [
+          16,
+          1227,
+          447,
+          1304
+        ]
+      },
+      {
+        "id": "n8",
+        "label": "Companionship",
+        "box": [
+          212,
+          1400,
+          534,
+          1478
+        ]
+      },
+      {
+        "id": "n9",
+        "label": "Mobility Support",
+        "box": [
+          237,
+          1621,
+          510,
+          1698
+        ]
+      }
+    ]
+  },
+  "train/mermaid/medium/mermaid_76": {
+    "width": 3780,
+    "height": 1044,
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "start",
+        "box": [
+          16,
+          601,
+          128,
+          680
+        ]
+      },
+      {
+        "id": "n2",
+        "label": "Plan Suspension",
+        "box": [
+          226,
+          432,
+          497,
+          589
+        ]
+      },
+      {
+        "id": "n3",
+        "label": "Speed Throttling",
+        "box": [
+          596,
+          470,
+          936,
+          810
+        ]
+      },
+      {
+        "id": "n4",
+        "label": "MMS Transmission",
+        "box": [
+          1087,
+          452,
+          1464,
+          828
+        ]
+      },
+      {
+        "id": "n5",
+        "label": "Service Level Agreement",
+        "box": [
+          1649,
+          670,
+          2064,
+          779
+        ]
+      },
+      {
+        "id": "n6",
+        "label": "Base Station Installation",
+        "box": [
+          2199,
+          601,
+          2647,
+          680
+        ]
+      },
+      {
+        "id": "n7",
+        "label": "end",
+        "box": [
+          2971,
+          683,
+          3075,
+          762
+        ]
+      },
+      {
+        "id": "n8",
+        "label": "Broadband Provisioning",
+        "box": [
+          1672,
+          85,
+          2041,
+          253
+        ]
+      },
+      {
+        "id": "n9",
+        "label": "Number Porting",
+        "box": [
+          2258,
+          130,
+          2588,
+          209
+        ]
+      },
+      {
+        "id": "n10",
+        "label": "Spectrum Management",
+        "box": [
+          2797,
+          115,
+          3249,
+          223
+        ]
+      },
+      {
+        "id": "n11",
+        "label": "Data Usage Logging",
+        "box": [
+          3347,
+          137,
+          3699,
+          246
+        ]
+      }
+    ]
+  },
+  "train/mermaid/hard/mermaid_31": {
+    "width": 3968,
+    "height": 1426,
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "Course Selection",
+        "box": [
+          34,
+          55,
+          194,
+          99
+        ]
+      },
+      {
+        "id": "n2",
+        "label": "Alumni Network Management",
+        "box": [
+          255,
+          99,
+          536,
+          185
+        ]
+      },
+      {
+        "id": "n3",
+        "label": "Curriculum Development",
+        "box": [
+          598,
+          96,
+          805,
+          189
+        ]
+      },
+      {
+        "id": "n4",
+        "label": "Grade Entry",
+        "box": [
+          971,
+          120,
+          1092,
+          164
+        ]
+      },
+      {
+        "id": "n5",
+        "label": "Online Learning Platform Management",
+        "box": [
+          247,
+          456,
+          545,
+          525
+        ]
+      },
+      {
+        "id": "n6",
+        "label": "Faculty Recruitment",
+        "box": [
+          616,
+          446,
+          787,
+          535
+        ]
+      },
+      {
+        "id": "n7",
+        "label": "Thesis Submission",
+        "box": [
+          2856,
+          278,
+          3058,
+          480
+        ]
+      },
+      {
+        "id": "n8",
+        "label": "Attendance Tracking",
+        "box": [
+          1693,
+          716,
+          1916,
+          776
+        ]
+      },
+      {
+        "id": "n9",
+        "label": "Student Feedback Collection",
+        "box": [
+          3112,
+          567,
+          3410,
+          637
+        ]
+      },
+      {
+        "id": "n10",
+        "label": "Counseling Session",
+        "box": [
+          3529,
+          536,
+          3715,
+          596
+        ]
+      },
+      {
+        "id": "n11",
+        "label": "Transcript Issuance",
+        "box": [
+          3767,
+          580,
+          3944,
+          624
+        ]
+      },
+      {
+        "id": "n12",
+        "label": "Club Registration",
+        "box": [
+          2304,
+          762,
+          2502,
+          822
+        ]
+      },
+      {
+        "id": "n13",
+        "label": "Student Application",
+        "box": [
+          2622,
+          797,
+          2803,
+          857
+        ]
+      },
+      {
+        "id": "n14",
+        "label": "Result Declaration",
+        "box": [
+          2035,
+          864,
+          2204,
+          908
+        ]
+      },
+      {
+        "id": "n15",
+        "label": "Internship Coordination",
+        "box": [
+          1333,
+          985,
+          1577,
+          1045
+        ]
+      },
+      {
+        "id": "n16",
+        "label": "Course Material Preparation",
+        "box": [
+          907,
+          1197,
+          1156,
+          1283
+        ]
+      },
+      {
+        "id": "n17",
+        "label": "Certificate Issuance",
+        "box": [
+          1346,
+          1205,
+          1564,
+          1265
+        ]
+      },
+      {
+        "id": "n18",
+        "label": "Study Abroad Program",
+        "box": [
+          1689,
+          1119,
+          1921,
+          1351
+        ]
+      },
+      {
+        "id": "n19",
+        "label": "Career Services",
+        "box": [
+          2029,
+          1213,
+          2210,
+          1257
+        ]
+      },
+      {
+        "id": "n20",
+        "label": "Parent_Teacher Conference",
+        "box": [
+          2262,
+          1192,
+          2544,
+          1278
+        ]
+      }
+    ]
+  }
+}

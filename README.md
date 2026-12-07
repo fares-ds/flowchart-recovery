@@ -1,26 +1,24 @@
-# Flowchart recovery from screenshots with Tesseract OCR
+# Flowchart recovery from screenshots with OCR
 
-This Python project explores flowchart recognition and directed graph extraction from screenshots. The Jupyter notebook uses Tesseract OCR to predict a JSON graph of nodes and arrows, then compares it with labeled FlowGen diagrams. The eventual goal is an editable Mermaid flowchart for a technical writer who only has the screenshot.
+A technical writer has a flowchart screenshot and needs an editable Mermaid graph. The study measures how well OCR reads node labels and how well image-based tracing recovers directed connections. The OCR study uses 480 clean FlowGen diagrams. A further 60 test diagrams are reserved for arrowhead-guided tracing. Both studies cover four renderers and three difficulty levels. Eight earlier diagrams serve as separate worked examples. [Full FlowGen dataset](https://huggingface.co/datasets/Anonymous112233/FlowGen) · [Worked examples](data/flowgen-dev/README.md)
 
-## First experiment
+## Notebook guide
 
-Trace an arrow in the source image, inspect the predicted graph, and see which connections survived. The experiment uses eight synthetic training diagrams from FlowGen, with their images, reference triples, revision, and checksums bundled for offline use. [Executed baseline notebook](notebooks/01-flowchart-baseline.ipynb) · [Sample and attribution](data/flowgen-dev/README.md)
+- **00 · Problem and EDA.** Trace one annotated arrow, then compare image sizes, captions, branching and nested groups across 240 exploration diagrams. [Explore the data](notebooks/00-problem-and-eda.ipynb)
+- **01 · Flowchart baseline.** On 240 held-out diagrams, Tesseract plus reading order scored 15.5% mean node-label F1 and 1.3% mean directed-arrow F1. It recovered every scored node and arrow on 0 of 240 diagrams. [Inspect the predictions](notebooks/01-flowchart-baseline.ipynb)
+- **02 · OCR comparison.** GLM-OCR led on held-out exact node-label F1 (65.1%), 7.8 percentage points above PP-OCRv6-small (95% paired bootstrap interval 4.7–11.0). PaddleOCR-VL-1.8 had the highest mean transcript coverage (86.1%). [Five-engine comparison](notebooks/02-compare-ocr.ipynb)
+- **03 · Arrow recovery.** Given manually marked nodes on 12 exploration images, connector tracing scored 50.8% mean directed-edge F1 versus 31.6% for reading order. It improved on all four renderer averages and met the threshold for a larger study. Mean recall was 36.6%. [Inspect the arrows and failure cases](notebooks/03-arrow-recovery.ipynb)
+- **04 · Arrowhead-guided tracing.** On 12 pilot diagrams with reviewed node boxes, local YOLO26-guided tracing raised mean directed-edge F1 from 50.8% to 58.4% (94 vs. 78 correct connections out of 235). Graphviz F1 fell. Human-head and shaft scores await review, as does the 60-image evaluation. [Open the experiment](notebooks/04-arrowhead-tracing.ipynb) · [Sample and local reviewer](data/arrow-heads/README.md)
 
-The baseline uses Tesseract to read text blocks and connects them in reading order. It matched **43 of 79 node labels** and **5 of 83 directed arrows**. It predicted 228 nodes and 220 arrows, giving pooled F1 scores of **28.0% for labels** and **3.3% for directed edges**. None of the eight graphs matched exactly.
+## Run the notebooks
 
-On the example diagram, the baseline correctly connected *Livestock Disease Prevention* to *Microchipping*. It also turned the arrow caption *inspects* into an extra step. That makes this a good diagram for testing whether finding the node shapes before reading their text reduces false detections.
-
-## Run the notebook
-
-Use Python 3.12 and Tesseract 5 with the English language data. The recorded run used Tesseract 5.5.5. On macOS, `brew install tesseract` provides the binary. For Debian or Ubuntu, install `tesseract-ocr` and `tesseract-ocr-eng`.
-
-From this project directory, run the following commands.
+Use Python 3.12 and Tesseract 5 with English data. On macOS, run `brew install tesseract`. On Debian or Ubuntu, install `tesseract-ocr` and `tesseract-ocr-eng`. From the project directory, run the following commands.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-jupyter lab notebooks/01-flowchart-baseline.ipynb
+jupyter lab notebooks/00-problem-and-eda.ipynb
 ```
 
-Choose **Restart Kernel and Run All Cells** to reproduce the scores. Change `sample_id` in the image cell to trace a different diagram. The evaluation always covers the same eight images.
+Use **Restart Kernel and Run All Cells** in JupyterLab. To rescore the 480-diagram OCR and reading-order study offline, run `python notebooks/flowgen_study.py report`. For notebook 03 or fresh inference, fetch the original PNGs and annotations once with `python data/flowgen-study/fetch.py`. [Sample and checksums](data/flowgen-study/README.md) · [OCR setup and model versions](notebooks/ocr_engines/README.md)

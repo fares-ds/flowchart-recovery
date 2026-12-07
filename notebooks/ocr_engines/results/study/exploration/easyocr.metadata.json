@@ -1,0 +1,5 @@
+{
+ "manifest.json": "832269d1f06d6b61f03a2a866d8d00364d92a020d47c77c4d3cf2cd4d0a1c8ed",
+ "ocr_baseline.py": "93781a731177c3ca8e3f1b5abcb0a74d8e856d811fbe941974e6091f902e58e7",
+ "easyocr_worker.py": "93bd0de759bdb371ca8c2b74e2a333377c59c719064f0099e1484a3ee99c83dd"
+}

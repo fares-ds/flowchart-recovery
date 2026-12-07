@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowchart annotation review</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;color:#24323a;font:15px/1.45 Inter,system-ui,sans-serif}header{padding:10px 15px;border-bottom:1px solid #ccd4d8;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:1.1rem;margin:0}main{display:grid;grid-template-columns:21rem minmax(0,1fr);height:calc(100vh - 66px)}aside{overflow:auto;padding:12px 16px;background:#f7f9fa}aside label{display:block;margin:.5rem 0}input,select,button,textarea{font:inherit;max-width:100%}aside select,aside input:not([type=checkbox]),textarea{display:block;width:100%}button{padding:3px 8px;cursor:pointer}button:disabled{cursor:default}section{margin:.85rem 0;border-top:1px solid #ccd4d8;padding-top:.6rem}#stage{overflow:auto;padding:12px;background:#dbe1e3}#surface{position:relative;width:max-content;line-height:0}img{display:block;user-select:none;-webkit-user-drag:none}svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}svg rect,svg polyline,svg circle{vector-effect:non-scaling-stroke}.help,small{font-size:.84rem;color:#415761}.row{display:flex;gap:.3rem;flex-wrap:wrap}#feedback{color:#174f67;white-space:pre-line;margin:.35rem 0}#feedback.error{color:#9a2637}details{margin:.45rem 0}textarea{min-height:4rem}#docstate{font-weight:650}@media(max-width:800px){main{grid-template-columns:16rem minmax(0,1fr)}}
+</style>
+<header><h1>Arrow review</h1><label>Diagram <select id="diagrams"></select></label>
+<label>Zoom <select id="zoom"><option value="fit">Fit width</option><option value=".5">50%</option><option value="1" selected>100%</option><option value="2">200%</option><option value="4">400%</option></select></label>
+<label><input type="checkbox" id="show" checked> Show annotations</label><span id="docstate"></span></header>
+<main><aside>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="help" id="provenance"></div>
+<section><label>Mark type <select id="kind"><option value="nodes">Node</option><option value="heads">Arrowhead</option><option value="routes">Connector route</option></select></label>
+<label>Mark <select id="marks"></select></label>
+<div id="nodeFields"><label>Node label <select id="label"></select></label></div>
+<div id="routeFields" hidden>
+<label>Source node <select id="source"></select></label><label>Destination node <select id="target"></select></label><label>Destination arrowhead <select id="head"></select></label>
+<label>Shaft width in original pixels <input id="stroke" type="number" min="0.1" step="0.1" value="1"></label>
+<details><summary>Route details</summary><div id="tags"></div></details>
+</div>
+<p class="help" id="hint"></p>
+<div class="row"><button id="new">Draw new</button><button id="redraw">Redraw</button><button id="remove">Delete</button></div>
+<div id="routeActions" hidden class="row"><button id="undo">Undo point</button><button id="finish">Finish route</button><button id="copy">Duplicate route</button></div>
+<button id="cancel" hidden>Cancel drawing</button>
+</section>
+<section><label>Review notes <textarea id="notes" placeholder="Record ambiguity or missing visual evidence"></textarea></label>
+<details><summary>Annotation guide</summary><p>Work from the original PNG. Drag a tight box around each node body or complete arrowhead. Use the named node shown on the diagram. Node boxes from notebook 03 are fixed.</p>
+<p>Trace from the first visible shaft point on the source side to the destination tip. Keep any gap between a node and the connector outside the route. Click along bends and curves, interpolating through dashes and small internal occlusions. Record the width of the shaft, excluding the head. At crossings follow the same physical stroke. For shared trunks, duplicate a route and edit its vertices and endpoints. Parallel connectors can have the same node IDs. Mark visible heads once, even if several routes reach them. Record ambiguities in the notes.</p>
+<p>Click a mark to select it. Drag the vertices of a selected route to adjust it. Use Redraw to replace a box or route. Pan with the scrollbars or trackpad. Turn off annotations to inspect the original.</p></details>
+</section>
+<section><label>Reviewer <input id="reviewer" autocomplete="name"></label>
+<label><input id="confirmation" type="checkbox"> I checked every node, head and route on this image.</label>
+<button id="signoff">Sign off on diagram</button><button id="reopen" hidden>Reopen review</button></section>
+</aside><div id="stage"><div id="surface"><img id="png" alt="Original diagram"><svg id="overlay" aria-label="Editor in original PNG coordinates"></svg></div></div></main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const routeTags = ["crossing","shared","dashed","occluded","ambiguous"];
+let doc, availableLabels, fixed, catalog, active = "", drawing = null, working = [], drag = null, serial = Promise.resolve(), saveError = false;
+function message(text, error=false) { $("feedback").textContent=text; $("feedback").className=error?"error":""; }
+async function api(path, opt) { const r=await fetch(path,opt); const d=await r.json(); if(!r.ok) throw Error(d.error||r.statusText); return d; }
+function options(id, pairs, value) {
+  const select=$(id); select.replaceChildren(...pairs.map(([v,t])=>new Option(t,v)));
+  if([...select.options].some(o=>o.value===value)) select.value=value;
+}
+const key=()=>$("kind").value, items=()=>doc[key()], item=()=>items().find(m=>m.id===active);
+function renderDoc() {
+  const signed=doc.status==="reviewed"; $("docstate").textContent=signed?"Reviewed by "+doc.reviewer:"Draft";
+  $("docstate").title=doc.reviewed_at||""; $("provenance").textContent=doc.provenance;
+  $("notes").readOnly=signed; $("signoff").hidden=signed; $("reopen").hidden=!signed;
+  $("signoff").disabled=!!drawing||saveError;
+  if(document.activeElement!==$("notes"))$("notes").value=doc.notes;
+  controls(); overlay();
+}
+function controls() {
+  const k=key(), m=item(), locked=doc.status==="reviewed" || (fixed&&k==="nodes");
+  options("marks", [["","Choose a mark"],...items().map(i=>[i.id,k==="nodes"?i.id+" · "+i.label:i.id])], active);
+  $("nodeFields").hidden=k!=="nodes"; $("routeFields").hidden=k!=="routes"; $("routeActions").hidden=k!=="routes";
+  const nodeOptions=doc.nodes.map(n=>[n.id,n.id+" · "+n.label]);
+  options("label",availableLabels.map(l=>[l,l]),m?.label||$("label").value);
+  options("source",nodeOptions,m?.source||$("source").value); options("target",nodeOptions,m?.target||$("target").value);
+  options("head",doc.heads.map(h=>[h.id,h.id]),m?.head||$("head").value);
+  if(m && !drawing && k==="routes") $("stroke").value=m.stroke_width;
+  for(const tag of routeTags) { const c=$("tag-"+tag); if(!drawing)c.checked=k==="routes"&&(m?.tags||[]).includes(tag); c.disabled=locked; }
+  $("new").disabled=locked||!!drawing||(k==="routes"&&(!doc.heads.length||!doc.nodes.length));
+  $("redraw").disabled=locked||!!drawing||!m; $("remove").disabled=locked||!!drawing||!m;
+  $("copy").disabled=locked||!!drawing||!m; $("finish").disabled=!drawing||working.length<2; $("undo").disabled=!drawing||!working.length;
+  $("cancel").hidden=!drawing; $("marks").disabled=!!drawing; $("kind").disabled=!!drawing; $("diagrams").disabled=!!drawing;
+  $("label").disabled=locked; for(const id of ["source","target","head","stroke"]) $(id).disabled=locked;
+  $("hint").textContent=locked?(doc.status==="reviewed"?"Signed review. Reopen to edit.":"Notebook 03 node boxes are fixed."):
+    drawing?(k==="routes"?"Click along the shaft, from source to tip. Finish route to save.":"Drag from one box corner to the opposite corner."):
+    k==="routes"?"Choose a route to edit its assignments or draw a new one.":"Choose a mark, or use Draw new and drag on the image.";
+  $("signoff").disabled=!!drawing||saveError;
+}
+function svg(tag, attrs) { const n=document.createElementNS(NS,tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); return n; }
+function overlay() {
+  const out=$("overlay"); out.replaceChildren(); if(!doc||!$("show").checked)return;
+  for(const [kind,color] of [["nodes","#2374bc"],["routes","#187345"],["heads","#d04916"]]) {
+    for(const m of doc[kind]) {
+      const selected=key()===kind&&active===m.id; let n;
+      if(kind==="routes") n=svg("polyline",{points:m.path.map(p=>p.join(",")).join(" "),fill:"none"});
+      else {const [a,b,c,d]=m.box; n=svg("rect",{x:a,y:b,width:c-a,height:d-b,fill:"none"});}
+      n.setAttribute("stroke",selected?"#b02ba7":color); n.setAttribute("stroke-width",selected?3:1.5);
+      n.setAttribute("pointer-events","stroke"); n.dataset.kind=kind; n.dataset.mark=m.id;out.append(n);
+      if(kind==="routes"&&selected&&!drawing&&doc.status==="draft") m.path.forEach(([x,y],idx)=>{
+        const h=svg("circle",{cx:x,cy:y,r:3/scale(),fill:"#b02ba7",stroke:"white","stroke-width":1});
+        h.dataset.vertex=idx; out.append(h);
+      });
+    }
+  }
+  if(drawing&&key()==="routes"&&working.length) {
+    out.append(svg("polyline",{points:working.map(p=>p.join(",")).join(" "),stroke:"#b02ba7",fill:"none","stroke-width":2}));
+    for(const [x,y] of working) out.append(svg("circle",{cx:x,cy:y,r:2/scale(),fill:"#b02ba7"}));
+  } else if(drag?.start&&drag?.end) {
+    const b=orderBox(drag.start,drag.end);out.append(svg("rect",{x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],stroke:"#b02ba7",fill:"none","stroke-width":2}));
+  }
+}
+function scale(){return $("zoom").value==="fit"?Math.max(.01,($("stage").clientWidth-24)/doc.width):Number($("zoom").value)}
+function resize(){if(!doc)return;$("png").style.width=doc.width*scale()+"px"; $("png").style.height=doc.height*scale()+"px";overlay()}
+function pos(e) { const r=$("overlay").getBoundingClientRect();return [Math.max(0,Math.min(doc.width-1,Math.round((e.clientX-r.left)*doc.width/r.width))),Math.max(0,Math.min(doc.height-1,Math.round((e.clientY-r.top)*doc.height/r.height)))]; }
+function orderBox(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0])+1,Math.max(a[1],b[1])+1]}
+function nextId(prefix){const used=new Set(items().map(m=>m.id));let n=1;while(used.has(prefix+n))n++;return prefix+n;}
+function snapshot(){return {nodes:doc.nodes,heads:doc.heads,routes:doc.routes,notes:doc.notes};}
+function save(action="save") {
+  const id=doc.id, content=structuredClone(snapshot()), reviewer=$("reviewer").value, confirmed=$("confirmation").checked;
+  serial=serial.then(async()=>{
+    try {
+      if(saveError) throw Error("A save failed. Reload the page before editing further.");
+      const result=await api("/review?id="+encodeURIComponent(id),{method:"POST",headers:{"Content-Type":"application/json","X-Review-Editor":"local"},
+        body:JSON.stringify({...content,action,revision:doc.revision,reviewer,confirmed})});
+      Object.assign(doc,result); message(doc.status==="reviewed"?"Review signed.":"Draft saved."); renderDoc();
+      const row=catalog.find(r=>r.id===doc.id); if(row)row.status=doc.status; updateCatalog();
+    } catch(e) {if(action==="save")saveError=true;message(e.message,true); controls(); }
+  });
+  return serial;
+}
+function updateCatalog(){options("diagrams",catalog.map(r=>[r.id,(r.status==="reviewed"?"✓ ":"")+r.id]),doc?.id);}
+async function openDoc(id) {
+  await serial;
+  if(saveError&&doc){$("diagrams").value=doc.id;message("Reload to resolve the failed save.",true);return;}
+  const response=await api("/review?id="+encodeURIComponent(id)); doc=response.doc;
+  fixed=response.fixed_nodes;availableLabels=response.labels;active="";drawing=null;drag=null;working=[];saveError=false;
+  $("confirmation").checked=false; $("reviewer").value=doc.reviewer||sessionStorage.getItem("reviewer")||"";
+  $("png").src="/image?id="+encodeURIComponent(id); $("overlay").setAttribute("viewBox","0 0 "+doc.width+" "+doc.height);
+  $("overlay").setAttribute("preserveAspectRatio","none"); $("stage").scrollTo(0,0); $("diagrams").value=id;
+  resize();renderDoc();message(""); history.replaceState(null,"","#"+encodeURIComponent(id));
+}
+function select(kind,id){$("kind").value=kind;active=id;controls();overlay();}
+function start(redraw) {
+  if(!redraw)active=""; drawing=redraw?"replace":"new";working=[];drag=null;$("show").checked=true;
+  controls();overlay();
+}
+function cancel(){working=[];drag=null;drawing=null;controls();overlay()}
+function commitMark(data) {
+  const current=item();
+  if(drawing==="replace")Object.assign(current,data);
+  else {const m={id:nextId({heads:"h",nodes:"n",routes:"r"}[key()]),...data};items().push(m);active=m.id;}
+  cancel();save();
+}
+function routeFields(){return {source:$("source").value,target:$("target").value,head:$("head").value,stroke_width:Number($("stroke").value),tags:routeTags.filter(t=>$("tag-"+t).checked)}}
+function editFields(){
+  if(drawing||!item()||doc.status!=="draft"||key()==="nodes"&&fixed)return;
+  if(key()==="nodes")item().label=$("label").value;
+  if(key()==="routes"){const data=routeFields();if(!(data.stroke_width>0)){message("Enter a positive stroke width.",true);return;}Object.assign(item(),data);}
+  controls();overlay();save();
+}
+for(const tag of routeTags) {const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.id="tag-"+tag;box.onchange=editFields;label.append(box," "+tag);$("tags").append(label);}
+for(const id of ["label","source","target","head","stroke"])$(id).onchange=editFields;
+$("kind").onchange=()=>select(key(),"");$("marks").onchange=()=>select(key(),$("marks").value);
+$("new").onclick=()=>start(false);$("redraw").onclick=()=>start(true);$("cancel").onclick=cancel;
+$("finish").onclick=()=>{const f=routeFields();if(!(f.stroke_width>0)){message("Enter a positive stroke width.",true);return;}commitMark({...f,path:working});};
+$("undo").onclick=()=>{working.pop();controls();overlay()};
+$("copy").onclick=()=>{const m=structuredClone(item());m.id=nextId("r");doc.routes.push(m);select("routes",m.id);save()};
+$("remove").onclick=()=>{
+  if(key()!=="routes"&&doc.routes.some(r=>key()==="nodes"?[r.source,r.target].includes(active):r.head===active)){message("Remove or reassign the attached routes first.",true);return;}
+  doc[key()]=items().filter(m=>m.id!==active);select(key(),"");save();
+};
+$("overlay").onpointerdown=e=>{
+  const p=pos(e);
+  if(drawing){
+    if(key()==="routes"){working.push(p);controls();overlay();return;}
+    drag={start:p,end:p};$("overlay").setPointerCapture(e.pointerId);overlay();return;
+  }
+  if(e.target.dataset.vertex!==undefined){drag={idx:Number(e.target.dataset.vertex)};$("overlay").setPointerCapture(e.pointerId);}
+  else if(e.target.dataset.mark){select(e.target.dataset.kind,e.target.dataset.mark);}
+};
+$("overlay").onpointermove=e=>{if(!drag)return;if(drag.idx!==undefined)item().path[drag.idx]=pos(e);else drag.end=pos(e);overlay()};
+$("overlay").onpointerup=e=>{
+  if(!drag)return;
+  if(drag.idx!==undefined){item().path[drag.idx]=pos(e);drag=null;overlay();save();return;}
+  const box=orderBox(drag.start,pos(e));drag=null;
+  if(box[2]-box[0]<2||box[3]-box[1]<2){message("Drag a box with a visible area.",true);overlay();return;}
+  commitMark(key()==="nodes"?{label:$("label").value,box}:{box});
+};
+$("overlay").onpointercancel=()=>{drag=null;overlay()};
+$("show").onchange=overlay;$("zoom").onchange=resize;window.addEventListener("resize",resize);
+$("notes").onchange=()=>{doc.notes=$("notes").value;save()};
+$("reviewer").onchange=()=>sessionStorage.setItem("reviewer",$("reviewer").value);
+$("signoff").onclick=()=>save("signoff");$("reopen").onclick=()=>save("reopen");
+$("diagrams").onchange=()=>openDoc($("diagrams").value).catch(e=>{if(doc)$("diagrams").value=doc.id;message(e.message,true);});
+(async()=>{catalog=await api("/catalog");updateCatalog();const hash=decodeURIComponent(location.hash.slice(1));await openDoc(catalog.some(r=>r.id===hash)?hash:catalog[0].id)})().catch(e=>message(e.message,true));
+</script>
+</html>

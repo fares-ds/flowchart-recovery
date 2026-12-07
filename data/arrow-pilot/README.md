@@ -1,0 +1,7 @@
+# Arrow-recovery pilot annotations
+
+Notebook 03 uses the twelve exploration images in notebook 00's gallery: the first entry in the fixed study manifest for each renderer and difficulty. The four JSON files here contain 172 manually reviewed node boxes. Each entry identifies the original image by its full study ID and records its width and height. Box coordinates are integer pixels `[left, top, right, bottom)` on the original PNG. The right and bottom edges are exclusive. [Sampling and image retrieval](../flowgen-study/README.md)
+
+Each box covers the drawn node body, including its outline. Raster colors and contours helped locate candidate bounds, then the shapes and labels were checked visually. Text can extend beyond the box. Enclosing groups, connector captions, and unlabeled dots at forks and merges are excluded. In `plantuml_846`, the PNG cuts off the right edge of *Hydrothermal Vent Exploration*. Its box ends at the image boundary and its full name comes from the reference.
+
+Both methods receive the same anonymous node IDs and boxes. The tracer also reads the PNG. The scorer uses the labels to map reference connections to IDs, removes containment relations and counts unique ordered pairs. The 237 arrow triples give 235 distinct directed pairs once captions are ignored. [Pilot notebook](../../notebooks/03-arrow-recovery.ipynb) · [FlowGen source and license](../flowgen-dev/README.md)

@@ -1,0 +1,60 @@
+{
+  "train/diagrams/easy/diagrams_196": {
+    "width": 3489, "height": 890,
+    "nodes": [
+      {"id": "n1", "label": "Computational Biology Modeling", "box": [2139, 309, 2299, 396]},
+      {"id": "n2", "label": "Preclinical Testing", "box": [2477, 314, 2634, 396]},
+      {"id": "n3", "label": "Ethical Review Board Approval", "box": [3130, 483, 3196, 549]},
+      {"id": "n4", "label": "Diagnostic Test Development", "box": [243, 486, 403, 583]},
+      {"id": "n5", "label": "CRISPR Technology Application", "box": [2823, 488, 2984, 547]},
+      {"id": "n6", "label": "Biosensor Development", "box": [1298, 491, 1458, 578]},
+      {"id": "n7", "label": "Bioinformatics Analysis", "box": [1557, 494, 1718, 575]},
+      {"id": "n8", "label": "Clinical Trial Design", "box": [1880, 494, 2039, 575]},
+      {"id": "n9", "label": "Clinical Data Interpretation", "box": [581, 507, 741, 565]},
+      {"id": "n10", "label": "Bioprocess Optimization", "box": [942, 514, 1101, 557]}
+    ]
+  },
+  "train/diagrams/medium/diagrams_326": {
+    "width": 3803, "height": 1281,
+    "nodes": [
+      {"id": "n1", "label": "Temperature Monitoring", "box": [3111, 306, 3272, 399]},
+      {"id": "n2", "label": "Wind Speed and Direction", "box": [1147, 452, 1307, 540]},
+      {"id": "n3", "label": "Meteorological Instrument Calibration", "box": [2778, 471, 2939, 564]},
+      {"id": "n4", "label": "Agricultural Weather Advisory", "box": [2446, 480, 2604, 561]},
+      {"id": "n5", "label": "Snowfall Measurement", "box": [810, 519, 971, 606]},
+      {"id": "n6", "label": "Mesoscale Meteorology", "box": [244, 522, 402, 603]},
+      {"id": "n7", "label": "Meteorological Station Maintenance", "box": [503, 522, 662, 603]},
+      {"id": "n8", "label": "Upper Air Chart Analysis", "box": [1403, 552, 1567, 633]},
+      {"id": "n9", "label": "Tropical Cyclone Analysis", "box": [1666, 552, 1827, 633]},
+      {"id": "n10", "label": "Seasonal Outlook Preparation", "box": [1928, 733, 2087, 775]},
+      {"id": "n11", "label": "Synoptic Chart Analysis", "box": [2187, 770, 2345, 852]},
+      {"id": "n12", "label": "Air Quality Forecasting", "box": [2445, 774, 2606, 861]},
+      {"id": "n13", "label": "Flood Prediction", "box": [2779, 777, 2938, 858]},
+      {"id": "n14", "label": "Radar Imaging", "box": [3371, 779, 3531, 861]},
+      {"id": "n15", "label": "Aviation Weather Briefing", "box": [3114, 780, 3269, 861]}
+    ]
+  },
+  "train/diagrams/hard/diagrams_265": {
+    "width": 3536, "height": 2137,
+    "nodes": [
+      {"id": "n1", "label": "Headhunting", "box": [577, 325, 737, 383]},
+      {"id": "n2", "label": "Executive Search", "box": [244, 333, 404, 375]},
+      {"id": "n3", "label": "Candidate Assessment Design", "box": [921, 442, 1082, 530]},
+      {"id": "n4", "label": "Recruitment Marketing", "box": [1228, 590, 1294, 656]},
+      {"id": "n5", "label": "Diversity Sourcing", "box": [2844, 639, 3005, 726]},
+      {"id": "n6", "label": "Talent Pipeline Building", "box": [2542, 660, 2699, 754]},
+      {"id": "n7", "label": "Temporary Staffing", "box": [2281, 664, 2440, 745]},
+      {"id": "n8", "label": "Psychometric Testing", "box": [3104, 787, 3264, 875]},
+      {"id": "n9", "label": "Recruiter Training", "box": [1761, 885, 1921, 967]},
+      {"id": "n10", "label": "Employer Branding", "box": [2541, 1107, 2699, 1188]},
+      {"id": "n11", "label": "AI in Recruitment", "box": [3104, 1107, 3263, 1188]},
+      {"id": "n12", "label": "Negotiation", "box": [2281, 1110, 2440, 1191]},
+      {"id": "n13", "label": "Background Check", "box": [2068, 1115, 2133, 1181]},
+      {"id": "n14", "label": "Candidate Screening", "box": [2844, 1120, 3005, 1178]},
+      {"id": "n15", "label": "Candidate Tracking", "box": [1441, 1550, 1600, 1632]},
+      {"id": "n16", "label": "Interview Panel Coordination", "box": [2281, 1715, 2440, 1797]},
+      {"id": "n17", "label": "Job Fair Organization", "box": [2068, 1723, 2133, 1789]},
+      {"id": "n18", "label": "Social Recruiting", "box": [1761, 1728, 1921, 1787]}
+    ]
+  }
+}
