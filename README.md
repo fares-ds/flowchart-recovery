@@ -1,31 +1,59 @@
 # Flowchart recovery from screenshots with OCR
 
-Turn a flowchart screenshot into an editable Mermaid graph. Give the local tool a PNG and it automatically finds node shapes, reads their text, and traces directed connectors. The default uses OpenCV and Tesseract’s general English OCR model. It needs no marked boxes, ground-truth graph, or flowchart model training. [Input screenshot](data/flowgen-dev/graphviz_121.png) · [Recovered Mermaid](data/screenshot-study/example/graphviz_121.mmd) · [Predicted boxes and routes](data/screenshot-study/example/graphviz_121.json)
+Turn a flowchart from a process manual or runbook into editable Mermaid and graph JSON. Upload a PNG or JPEG, choose an OCR engine to read the labels, and compare the result with the original. OpenCV finds the nodes and traces the arrows automatically from the screenshot. No annotated diagrams are required.
 
-## Recover a screenshot
+**Need this for your team’s diagrams?** I build custom document extraction tools. Tell me what your diagrams look like and where the recovered data needs to go. [Discuss a project with Fares on LinkedIn](https://www.linkedin.com/in/fares-sayah/)
 
-Install Python 3.12 and Tesseract 5 with English data (`brew install tesseract` on macOS or `apt install tesseract-ocr tesseract-ocr-eng` on Debian/Ubuntu). Run these commands from the project directory.
+## Watch a recovery
+
+[![Watch a flowchart screenshot become an editable Mermaid diagram](docs/media/flowchart-recovery-preview.jpg)](docs/media/flowchart-recovery.mp4)
+
+This 22-second GLM-OCR recording on an Apple GPU shows a real upload, a Mermaid layout edit, and the download. On the same FlowGen screenshot in Docker, all four engines read all eight node labels exactly, and the shared tracer recovered all nine directed arrows. [Watch the recording (MP4)](docs/media/flowchart-recovery.mp4) · [Original image](data/flowgen-dev/graphviz_361.png) · [Traced arrows](data/connector-study/example-routes.png) · [Accuracy on 60 diagrams and a failure case](data/connector-study/README.md)
+
+## Run the UI and API with Docker
+
+Start Docker, then run this command from the project directory.
 
 ```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python notebooks/screenshot_recovery.py data/flowgen-dev/graphviz_121.png --output-dir recovered
+docker compose up --build
 ```
 
-Replace the image path with your own. Recovery runs offline and writes Mermaid and JSON with OCR text, boxes and arrow paths. Use `--detector fork-geometry` for notebook 08’s node detector with notebook 07’s connector tracer, or `--tracer connectors` for the same tracer with the original boxes. The separate `--detector yolo` option uses third-party weights trained on labeled diagrams. [Optional detector setup](notebooks/arrow_detector/README.md)
+Open [the local editor](http://127.0.0.1:8080) once the server starts. The first run builds the image with English Tesseract (about 2.2 GB on ARM64) and downloads about 2.7 GB of neural model files. A named Docker volume keeps the models for subsequent starts. Inference runs on CPU inside the container. We tested GLM on Docker Desktop with 7.75 GiB of RAM allocated. Screenshots and the Mermaid renderer stay local.
+
+Choose **GLM-OCR**, **PP-OCRv6-small**, **EasyOCR (English)**, or **Tesseract (English)**. All four read the same node boxes and use the same arrow tracer. GLM is the default when available. Tesseract is the fast option. Upload, drop, or paste an image, or use **Try an example**. Editing the Mermaid updates the preview and Mermaid download. The JSON download preserves the original detections.
+
+Stop with `docker compose down`. Once the image and weights are cached, `docker compose up --no-build` also starts offline. If port 8080 is in use, start with `FLOWCHART_PORT=8081 docker compose up --build` and open port 8081.
+
+## Call the API
+
+```sh
+curl -sS http://127.0.0.1:8080/api/capabilities
+curl -sS -F image=@data/flowgen-dev/graphviz_361.png \
+  -F ocr=ppocr http://127.0.0.1:8080/api/recover
+```
+
+The optional `ocr` field accepts `glm`, `ppocr`, `easyocr`, or `tesseract`. Recovery returns `{graph, mermaid}` with OCR text, node boxes, directed paths, and the original file’s SHA-256. The API accepts one request at a time, up to 10 MiB and 16 million pixels per screenshot. [API schema](http://127.0.0.1:8080/openapi.json)
+
+For native development, use Python 3.12 and Tesseract 5 with English data. Install `requirements-api.txt` in a virtual environment and run `python -m uvicorn app.main:app` (port 8000). For all four local engines, also install `requirements-ocr.txt` and run `python -m app.download_models`. The original CLI is `python notebooks/screenshot_recovery.py INPUT.png --output-dir recovered`. [OCR experiments and setup](notebooks/ocr_engines/README.md)
 
 ## Notebook guide
 
-- **00 · Problem and EDA.** Trace one annotated arrow, then compare image sizes, captions, branching and nested groups across 240 exploration diagrams. [Explore the data](notebooks/00-problem-and-eda.ipynb)
-- **01 · Flowchart baseline.** On 240 held-out diagrams, Tesseract plus reading order scored 15.5% mean node-label F1 and 1.3% mean directed-arrow F1. It recovered every scored node and arrow on 0 of 240 diagrams. [Inspect the predictions](notebooks/01-flowchart-baseline.ipynb)
-- **02 · OCR comparison.** GLM-OCR led on held-out exact node-label F1 (65.1%), 7.8 percentage points above PP-OCRv6-small (95% paired bootstrap interval 4.7–11.0). PaddleOCR-VL-1.8 had the highest mean transcript coverage (86.1%). [Five-engine comparison](notebooks/02-compare-ocr.ipynb)
-- **03 · Arrow recovery.** Given manually marked nodes on 12 exploration images, connector tracing scored 50.8% mean directed-edge F1 versus 31.6% for reading order. It improved on all four renderer averages and met the threshold for a larger study. Mean recall was 36.6%. [Inspect the arrows and failure cases](notebooks/03-arrow-recovery.ipynb)
-- **04 · Arrowhead-guided tracing.** On 12 pilot diagrams with reviewed node boxes, local YOLO26-guided tracing raised mean directed-edge F1 from 50.8% to 58.4% (94 vs. 78 correct connections out of 235). Graphviz F1 fell. Human-head and shaft scores form a separate optional diagnostic. [Open the experiment](notebooks/04-arrowhead-tracing.ipynb) · [Sample and local reviewer](data/arrow-heads/README.md)
-- **05 · Open-vocabulary arrowheads.** On 12 pilot diagrams with reviewed node boxes, OWLv2 text scored 52.7% mean directed-edge F1, Grounding DINO text 9.4%, and OWLv2 with one example crop 0%. YOLO26 led at 58.4%. [Compare detections and traced edges](notebooks/05-open-vocabulary-arrowheads.ipynb) · [Local model setup](notebooks/vocabulary_detectors/README.md)
-- **06 · Screenshot-only recovery.** On 60 held-out diagrams the default method scored 49.1% mean exact node-label F1 and 15.5% mean directed-edge F1 (120/1,241 connections). Optional YOLO scored 10.8% mean directed-edge F1. The default recovered the complete set of nodes and arrows on 0/60. [Run the notebook](notebooks/06-screenshot-recovery.ipynb) · [Results and scoring](data/screenshot-study/README.md)
-- **07 · Generated arrow tracing.** With automatic boxes, the new tracer raised mean directed-edge F1 from 86.9% to 95.2% on 72 generated Graphviz test images and from 15.5% to 17.7% on the same 60 FlowGen test images as notebook 06. It recovered 0/24 shared-trunk branch arms with automatic boxes and 24/24 with renderer boxes. [Experiment](notebooks/07-generated-arrow-tracing.ipynb) · [Generated corpus](data/generated-arrows/README.md) · [Missed branch](data/generated-arrows/images/test-branch-07-treatment.png)
-- **08 · Node detection at forks.** The new detector restored 24/24 previously missed branch arms. On 40 fresh Graphviz images it cut extra boxes from 60 to 42, retained the same 392/400 real nodes and raised mean directed-edge F1 from 58.6% to 69.6%. Both detectors scored 17.7% edge F1 on the 60 FlowGen screenshots. [Before and after](notebooks/08-node-detection-at-forks.ipynb) · [Recovered Mermaid](data/fork-study/example/test-branch-07-treatment.mmd) · [Missed blank node](data/fork-study/images/fresh-cycle-00-treatment.png)
-- **09 · OCR on detected nodes.** On 12 fresh FlowGen test diagrams, replacing Tesseract with GLM-OCR on the same 186 crops raised mean node-label F1 from 51.5% to 73.3% and directed-edge F1 from 22.3% to 39.3%. Of 108 fixed predictions, 43 → 68 had correct endpoint labels and direction. Both engines missed all 53 reference arrows on the Diagrams renderer. [Notebook and label swap](notebooks/09-ocr-on-detected-nodes.ipynb) · [Study data](data/crop-ocr-study/README.md) · [Clipped label](data/crop-ocr-study/diagrams-196-n1-context.png)
+Install `requirements.txt` and run `jupyter lab notebooks/00-problem-and-eda.ipynb` to start exploring. Saved results open offline. [FlowGen study data](data/flowgen-study/README.md) · [OCR engine setup](notebooks/ocr_engines/README.md)
 
-Start exploring with `jupyter lab notebooks/00-problem-and-eda.ipynb`, or open notebook 06 for the complete screenshot workflow. Earlier notebooks use their own study manifests, saved predictions and optional review tools. [FlowGen study data](data/flowgen-study/README.md) · [OCR model setup](notebooks/ocr_engines/README.md)
+| Notebook | Result |
+| --- | --- |
+| [00 · Problem and EDA](notebooks/00-problem-and-eda.ipynb) | Image sizes, captions, branches and nested groups across 240 exploration diagrams. |
+| [01 · Reading-order baseline](notebooks/01-flowchart-baseline.ipynb) | On 240 held-out diagrams, 15.5% mean node-label F1 and 1.3% directed-arrow F1. |
+| [02 · Five OCR engines](notebooks/02-compare-ocr.ipynb) | GLM-OCR led on exact node-label F1 (65.1%). PaddleOCR-VL-1.8 led on mean transcript coverage (86.1%). |
+| [03 · Connector tracing](notebooks/03-arrow-recovery.ipynb) | With reviewed boxes on 12 pilot diagrams, tracing reached 50.8% mean directed-edge F1 versus 31.6% for reading order. |
+| [04 · Arrowhead-guided tracing](notebooks/04-arrowhead-tracing.ipynb) | YOLO26 raised mean directed-edge F1 to 58.4% on the 12 pilot diagrams. |
+| [05 · Open-vocabulary arrowheads](notebooks/05-open-vocabulary-arrowheads.ipynb) | On the same pilot, OWLv2 reached 52.7% mean directed-edge F1 and Grounding DINO reached 9.4%. |
+| [06 · Screenshot-only baseline](notebooks/06-screenshot-recovery.ipynb) | Automatic recovery on 60 held-out diagrams reached 49.1% mean label F1 and 15.5% edge F1. All 60 had at least one error. |
+| [07 · Generated arrow tracing](notebooks/07-generated-arrow-tracing.ipynb) | The connector tracer reached 95.2% mean edge F1 on 72 generated Graphviz images and 17.7% on the 60 FlowGen diagrams. |
+| [08 · Node detection at forks](notebooks/08-node-detection-at-forks.ipynb) | Fork-aware boxes restored 24/24 previously missed branch arms. Mean edge F1 rose from 58.6% to 69.6% on 40 fresh generated images. |
+| [09 · OCR on detected nodes](notebooks/09-ocr-on-detected-nodes.ipynb) | On 12 fresh FlowGen diagrams, GLM-OCR recovered 68 correctly labeled connections versus 43 for Tesseract with the same boxes and routes. |
+| [10 · Color-aware arrow recovery](notebooks/10-color-aware-arrow-recovery.ipynb) | The app’s stricter tracer recovered 376/1,212 directed connections on 60 fresh FlowGen diagrams, up from 321. Pooled precision rose from 65.2% to 66.0%, mean directed-edge F1 from 36.2% to 40.2%. [Nine-arrow example](data/connector-study/example-routes.png) · [Results and limitations](data/connector-study/README.md) |
+
+FlowGen images and annotations use Apache-2.0. The repository declares no separate license for its original code or generated diagrams. Mermaid and GLM-OCR use MIT licenses. PP-OCRv6-small and the EasyOCR project use Apache-2.0. [FlowGen license](data/flowgen-dev/LICENSE) · [Generated assets](data/generated-arrows/README.md) · [Mermaid](web/vendor/mermaid-LICENSE.txt) · [GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) · [EasyOCR](https://github.com/JaidedAI/EasyOCR) · [PP-OCRv6-small](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec) · [Download sources, including RapidAI’s ONNX export](app/download_models.py)
+
+**Have a similar workflow?** Share the diagram format you work with and the output your team needs. [Discuss a project with Fares on LinkedIn](https://www.linkedin.com/in/fares-sayah/)

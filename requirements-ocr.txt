@@ -1,0 +1,3 @@
+-r notebooks/ocr_engines/requirements-vlm.txt
+easyocr==1.7.2
+onnxruntime==1.25.0

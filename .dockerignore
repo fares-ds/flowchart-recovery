@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements-api.txt
+!requirements-runtime.txt
+!requirements-ocr.txt
+!docker/start.sh
+!app/*.py
+!notebooks/*.py
+!notebooks/ocr_engines/*.py
+!notebooks/ocr_engines/requirements-vlm.txt
+!web/**
+!data/generated-arrows/images/test-branch-07-treatment.png
+!data/fork-study/example/test-branch-07-treatment.mmd

@@ -1,7 +1,4 @@
-Pillow==12.3.0
-numpy==2.5.1
-networkx==3.6.1
-opencv-python-headless==5.0.0.93
+-r requirements-runtime.txt
 jupyterlab==4.6.7
 nbconvert==7.17.2
 ipykernel==7.4.0
