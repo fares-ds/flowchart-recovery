@@ -74,7 +74,7 @@ def _continuations(path, links, visited):
     return [s for agreement, s in ranked if agreement >= -.35]
 
 
-def _walk(first, target, head, links, ports):
+def _walk(first, target, head, links, ports, continuations=_continuations):
     """Breadth-first junction traversal with bounded work on dense text clutter."""
     queue = deque([(first, {first[0]})])
     by_source = {}
@@ -97,12 +97,12 @@ def _walk(first, target, head, links, ports):
                 by_source[source] = path
             continue
         visited = visited | {end}
-        for segment in _continuations(path, links, visited):
+        for segment in continuations(path, links, visited):
             queue.append((path + segment[1:], visited))
     return by_source
 
 
-def trace_from_heads(image_path, nodes, head_boxes):
+def trace_from_heads(image_path, nodes, head_boxes, *, bridge_gaps=_bridge_gaps, walk=_walk):
     """Return source, target and shaft path for each supported directed route.
 
     Nodes contain only an ID and a half-open xyxy body box. Each human or
@@ -129,7 +129,7 @@ def trace_from_heads(image_path, nodes, head_boxes):
     # Preserve dangling shaft ends adjacent to a removed head during gap repair.
     ends = [p for p, paths in links.items() if len(paths) == 1]
     head_ends = {p for p in ends if any(_distance(p, box) <= 3 for box in heads)}
-    _bridge_gaps({p: segments for p, segments in links.items() if p not in head_ends}, ports)
+    bridge_gaps({p: segments for p, segments in links.items() if p not in head_ends}, ports)
     ends = [p for p in ends if len(links[p]) == 1]
     records = []
     for head in heads:
@@ -137,6 +137,6 @@ def trace_from_heads(image_path, nodes, head_boxes):
         if seed is None:
             continue
         target, apex, first = seed
-        for source, backward in _walk(first, target, head, links, ports).items():
+        for source, backward in walk(first, target, head, links, ports).items():
             records.append(dict(source=source, target=target, path=backward[::-1] + [apex]))
     return records

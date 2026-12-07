@@ -1,0 +1,156 @@
+{
+  "dataset_url": "https://huggingface.co/datasets/Anonymous112233/FlowGen",
+  "revision": "61803d14034df2dc26e6c70b1f89606f33cc0e9c",
+  "seed": "flowgen-crop-ocr-v1",
+  "exclusion_manifests": [
+    "data/flowgen-dev/manifest.json",
+    "data/flowgen-study/manifest.json",
+    "data/arrow-heads/manifest.json"
+  ],
+  "samples": [
+    {
+      "id": "test/diagrams/graph_easy/diagrams_344",
+      "split": "heldout",
+      "renderer": "diagrams",
+      "difficulty": "easy",
+      "source_stem": "test/diagrams/graph_easy/diagrams_344",
+      "image": "test/diagrams/graph_easy/diagrams_344.png",
+      "triples": "test/diagrams/graph_easy/diagrams_344.txt",
+      "image_sha256": "154dcad6f502018640c35ab33f6cbfe834e4881e5700cb22379bd34b1328e7f2",
+      "triples_sha256": "24505b2852ced1cada0c88d0f83bdcffd3792f59a8b9f6afd53102058d856d92",
+      "graph_sha256": "2e1381140055c5b3eb4e2375a045bb5ac24fb08dad8b8749d3a4fbcff701a94d"
+    },
+    {
+      "id": "test/diagrams/graph_medium/diagrams_176",
+      "split": "heldout",
+      "renderer": "diagrams",
+      "difficulty": "medium",
+      "source_stem": "test/diagrams/graph_medium/diagrams_176",
+      "image": "test/diagrams/graph_medium/diagrams_176.png",
+      "triples": "test/diagrams/graph_medium/diagrams_176.txt",
+      "image_sha256": "b607dc4cc7d12c0180f59418f66fa295648f5638c0eca0b9ea382b240d23c0f8",
+      "triples_sha256": "4fb5dbe7c379cbcdd129398212d0068847601a50c39b5daeab42ee1be6d9ae42",
+      "graph_sha256": "40de362793cb583a00964a959ff7940d1230a28faaf112c28a326a0e6f986915"
+    },
+    {
+      "id": "test/diagrams/graph_hard/diagrams_232",
+      "split": "heldout",
+      "renderer": "diagrams",
+      "difficulty": "hard",
+      "source_stem": "test/diagrams/graph_hard/diagrams_232",
+      "image": "test/diagrams/graph_hard/diagrams_232.png",
+      "triples": "test/diagrams/graph_hard/diagrams_232.txt",
+      "image_sha256": "2e21199a1ef96910b7901b5c19b0f28240e31b5c24d28331c0c2a6b08e37763a",
+      "triples_sha256": "a5cdfda88621a8b0067363763f4cc607514c06ca70eb7e931b02cab7ad005169",
+      "graph_sha256": "53e33ecf5dced485c1193852e99e756eaf13d812862eaf394007c86d93a45eeb"
+    },
+    {
+      "id": "test/graphviz/graph_easy/graphviz_116",
+      "split": "heldout",
+      "renderer": "graphviz",
+      "difficulty": "easy",
+      "source_stem": "test/graphviz/graph_easy/graphviz_116",
+      "image": "test/graphviz/graph_easy/graphviz_116.png",
+      "triples": "test/graphviz/graph_easy/graphviz_116.txt",
+      "image_sha256": "8a314a45332d04bd1bb127cfbd33d0142b0ec7ee5a3dd5b32bfe5bed6dccd8d5",
+      "triples_sha256": "35de885c50ce3c40ce90e1a81a0f7700da03775d20b4ff7ceb1a761ff61ab986",
+      "graph_sha256": "011730a42f49c734cd2f3f10271e0897f5f3f2c3798e53676e8c3f22aee03241"
+    },
+    {
+      "id": "test/graphviz/graph_medium/graphviz_150",
+      "split": "heldout",
+      "renderer": "graphviz",
+      "difficulty": "medium",
+      "source_stem": "test/graphviz/graph_medium/graphviz_150",
+      "image": "test/graphviz/graph_medium/graphviz_150.png",
+      "triples": "test/graphviz/graph_medium/graphviz_150.txt",
+      "image_sha256": "8b1b95e14515214d6bf7ed0e72a71eecc50a932ee1cd39df92cd84fe76777d58",
+      "triples_sha256": "4ae22fed8f724e7b3e525d413dc4af5534110504cb3ed9dfd9c3387434aaa1ad",
+      "graph_sha256": "3454f9bcd00f54412fbca6f73689ff72d4dbfe932596cad24ecedd016aba703e"
+    },
+    {
+      "id": "test/graphviz/graph_hard/graphviz_196",
+      "split": "heldout",
+      "renderer": "graphviz",
+      "difficulty": "hard",
+      "source_stem": "test/graphviz/graph_hard/graphviz_196",
+      "image": "test/graphviz/graph_hard/graphviz_196.png",
+      "triples": "test/graphviz/graph_hard/graphviz_196.txt",
+      "image_sha256": "e9204726fd70881835d732ffca1a80660ce8e44090ba16b8b082cba5d7e8aa2f",
+      "triples_sha256": "308220315ae4cc06d33a6eedfdef48edeba972830b34e666f7e32651908804a6",
+      "graph_sha256": "307c20da03e8df73216b9ccec58397f8c8dc791777cbb3ccfd7a3a20bfa46016"
+    },
+    {
+      "id": "test/mermaid/graph_easy/mermaid_257",
+      "split": "heldout",
+      "renderer": "mermaid",
+      "difficulty": "easy",
+      "source_stem": "test/mermaid/graph_easy/mermaid_257",
+      "image": "test/mermaid/graph_easy/mermaid_257.png",
+      "triples": "test/mermaid/graph_easy/mermaid_257.txt",
+      "image_sha256": "61d12034e75b667d5d727ffed9f9df0c96795d9572218e12d0483d1518ecf1c0",
+      "triples_sha256": "7d2d51fdca3120937cdf8e1bf9c6d7133f16cc9ef14659250e90fd76004630d5",
+      "graph_sha256": "00786e08cf6fcef2f69b3c4bc11eb3ad17486d177c11da971cbe403178cbd4e7"
+    },
+    {
+      "id": "test/mermaid/graph_medium/mermaid_283",
+      "split": "heldout",
+      "renderer": "mermaid",
+      "difficulty": "medium",
+      "source_stem": "test/mermaid/graph_medium/mermaid_283",
+      "image": "test/mermaid/graph_medium/mermaid_283.png",
+      "triples": "test/mermaid/graph_medium/mermaid_283.txt",
+      "image_sha256": "61d01aa8456f023b488360baa31e7ec8aadfb430b8a9a6e1450a5aede06e3b92",
+      "triples_sha256": "39e84409c6685d784c3f9973e09b3b33a4b8cc5da94e4444af2c7b9daf14a081",
+      "graph_sha256": "f01c11abac5b4a3c46cfbf51865139b1253fb384076d79555f11f730d3137eb5"
+    },
+    {
+      "id": "test/mermaid/graph_hard/mermaid_350",
+      "split": "heldout",
+      "renderer": "mermaid",
+      "difficulty": "hard",
+      "source_stem": "test/mermaid/graph_hard/mermaid_350",
+      "image": "test/mermaid/graph_hard/mermaid_350.png",
+      "triples": "test/mermaid/graph_hard/mermaid_350.txt",
+      "image_sha256": "af09e637849872e463c928e80b775f18e2b2a739a67e49669bb7401da533eb09",
+      "triples_sha256": "5083f93dec6a37a9326c48aafa52c45de038e30efbb305aa69db871ac5b61f40",
+      "graph_sha256": "17ac56e25b9815ae87a576f051b7daaf6675fd9065bb5eb52b1ef7ab591fa26f"
+    },
+    {
+      "id": "test/plantuml/graph_easy/plantuml_329",
+      "split": "heldout",
+      "renderer": "plantuml",
+      "difficulty": "easy",
+      "source_stem": "test/plantuml/graph_easy/plantuml_329",
+      "image": "test/plantuml/graph_easy/plantuml_329.png",
+      "triples": "test/plantuml/graph_easy/plantuml_329.txt",
+      "image_sha256": "a155e325ebca5bbd13fd90163d17314e4565f077f5f7bafcabdbaa2602163a7b",
+      "triples_sha256": "cdf2f06bd300e6aa1da8799f6178474e1b7ab872e45d25429e50a500036c07b4",
+      "graph_sha256": "3660b9809207e9f11a2e2c4430b676afeeab0c94365cb9577fbb248d6a0260b4"
+    },
+    {
+      "id": "test/plantuml/graph_medium/plantuml_149",
+      "split": "heldout",
+      "renderer": "plantuml",
+      "difficulty": "medium",
+      "source_stem": "test/plantuml/graph_medium/plantuml_149",
+      "image": "test/plantuml/graph_medium/plantuml_149.png",
+      "triples": "test/plantuml/graph_medium/plantuml_149.txt",
+      "image_sha256": "34bb61d4bc54ed54b085f34a77c1850d44f1c46a41218720a3622540011ccaf0",
+      "triples_sha256": "7c5cce4157ca1ae2cdb7cce160c58f68dc291747b99eb0a9dba294d6f348aa38",
+      "graph_sha256": "eadc70a31d42af58e0909898d7ce2c8e7d1a4cd2f4df0bc4cdfcf9390f69e5de"
+    },
+    {
+      "id": "test/plantuml/graph_hard/plantuml_21",
+      "split": "heldout",
+      "renderer": "plantuml",
+      "difficulty": "hard",
+      "source_stem": "test/plantuml/graph_hard/plantuml_21",
+      "image": "test/plantuml/graph_hard/plantuml_21.png",
+      "triples": "test/plantuml/graph_hard/plantuml_21.txt",
+      "image_sha256": "572e6d8b46668fdd2f0691210fd07fec39959a007fa489af805e115fb8868ab8",
+      "triples_sha256": "23d13994a6f6f390af25773b16370dcc8d9da8bd3ed07cc37f46cf45b599c165",
+      "graph_sha256": "05cbac7d43e64d8fa1db680d8117c1afe96654f2b69b4b4850239f9dc7d1d70b"
+    }
+  ]
+}

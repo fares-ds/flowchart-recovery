@@ -1,0 +1,2453 @@
+{
+  "split": "confirmation",
+  "manifest_sha256": "cad11de482b7c102d69fc6c8c246e8fd77f5048b84045069d978ef041cfddc82",
+  "detector": "fork-geometry",
+  "tracer": "connectors",
+  "code_sha256": {
+    "fork_geometry.py": "7ebaf5d92078fe5cb27c6bd028636bce1ac91d901d01decd6bcd1e28ac440d22",
+    "screenshot_geometry.py": "9215ad360f61343d32d3501fc1187d6909291b339e1581b9c01150c0d4a2d79c",
+    "screenshot_recovery.py": "579aa3d45db1937799a77f23431cc2721eaf7171997c2ee12ec4384c29791fd0",
+    "connector_tracing.py": "28f7b9f87b6755aa4e34fb77903d362a2229c9f6755b22acc03f6c79f87901d6",
+    "head_tracing.py": "4a4361569bb1e0432fe7190de17eefe543480ef5649e813663fd39641a1f257c",
+    "arrow_tracing.py": "87c9222a0d3695ad7f23f61b7fe66860eec1d156b6ccbf66b20f9357db4d5dd8"
+  },
+  "tesseract": "tesseract 5.5.5",
+  "diagrams": [
+    {
+      "id": "test/diagrams/graph_easy/diagrams_344",
+      "renderer": "diagrams",
+      "difficulty": "easy",
+      "image_sha256": "154dcad6f502018640c35ab33f6cbfe834e4881e5700cb22379bd34b1328e7f2",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              687,
+              314,
+              823,
+              334
+            ],
+            "label": ""
+          },
+          {
+            "id": "n2",
+            "box": [
+              990,
+              314,
+              1104,
+              391
+            ],
+            "label": "art Greenhou:"
+          },
+          {
+            "id": "n3",
+            "box": [
+              687,
+              335,
+              823,
+              391
+            ],
+            "label": "tation Data Int"
+          },
+          {
+            "id": "n4",
+            "box": [
+              2150,
+              470,
+              2306,
+              563
+            ],
+            "label": "esource Optimizati"
+          },
+          {
+            "id": "n5",
+            "box": [
+              245,
+              474,
+              401,
+              558
+            ],
+            "label": "Satellite Imaging"
+          },
+          {
+            "id": "n6",
+            "box": [
+              1900,
+              475,
+              2038,
+              562
+            ],
+            "label": "recisi a"
+          },
+          {
+            "id": "n7",
+            "box": [
+              2430,
+              477,
+              2566,
+              497
+            ],
+            "label": ""
+          },
+          {
+            "id": "n8",
+            "box": [
+              1287,
+              480,
+              1441,
+              557
+            ],
+            "label": "nformation Syste"
+          },
+          {
+            "id": "n9",
+            "box": [
+              2430,
+              498,
+              2566,
+              555
+            ],
+            "label": "sor Deploymen"
+          }
+        ],
+        "edges": [
+          [
+            "n1",
+            "n3"
+          ],
+          [
+            "n3",
+            "n1"
+          ],
+          [
+            "n7",
+            "n9"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/diagrams/graph_medium/diagrams_176",
+      "renderer": "diagrams",
+      "difficulty": "medium",
+      "image_sha256": "b607dc4cc7d12c0180f59418f66fa295648f5638c0eca0b9ea382b240d23c0f8",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              543,
+              309,
+              698,
+              330
+            ],
+            "label": "$$ i —"
+          },
+          {
+            "id": "n2",
+            "box": [
+              542,
+              334,
+              699,
+              397
+            ],
+            "label": "Stunt Coordination"
+          },
+          {
+            "id": "n3",
+            "box": [
+              543,
+              653,
+              700,
+              731
+            ],
+            "label": "enwriting Worksh"
+          },
+          {
+            "id": "n4",
+            "box": [
+              563,
+              973,
+              699,
+              993
+            ],
+            "label": ""
+          },
+          {
+            "id": "n5",
+            "box": [
+              563,
+              994,
+              699,
+              1050
+            ],
+            "label": "uction Accounti"
+          },
+          {
+            "id": "n6",
+            "box": [
+              542,
+              1312,
+              699,
+              1390
+            ],
+            "label": "Costume Design"
+          },
+          {
+            "id": "n7",
+            "box": [
+              542,
+              1629,
+              699,
+              1712
+            ],
+            "label": "Art Direction"
+          },
+          {
+            "id": "n8",
+            "box": [
+              547,
+              1969,
+              699,
+              2056
+            ],
+            "label": "“ghting Design"
+          },
+          {
+            "id": "n9",
+            "box": [
+              543,
+              2305,
+              698,
+              2326
+            ],
+            "label": "_ —"
+          },
+          {
+            "id": "n10",
+            "box": [
+              542,
+              2330,
+              699,
+              2393
+            ],
+            "label": "keup and Hair Des"
+          },
+          {
+            "id": "n11",
+            "box": [
+              563,
+              2630,
+              677,
+              2707
+            ],
+            "label": "e Collaboratio"
+          },
+          {
+            "id": "n12",
+            "box": [
+              655,
+              2950,
+              790,
+              2969
+            ],
+            "label": ""
+          },
+          {
+            "id": "n13",
+            "box": [
+              655,
+              2970,
+              790,
+              3027
+            ],
+            "label": "2gal Compliance"
+          },
+          {
+            "id": "n14",
+            "box": [
+              686,
+              3302,
+              842,
+              3356
+            ],
+            "label": "Special Effects"
+          },
+          {
+            "id": "n15",
+            "box": [
+              302,
+              3628,
+              460,
+              3706
+            ],
+            "label": "Film Financing"
+          },
+          {
+            "id": "n16",
+            "box": [
+              781,
+              3628,
+              917,
+              3648
+            ],
+            "label": ""
+          },
+          {
+            "id": "n17",
+            "box": [
+              781,
+              3649,
+              917,
+              3706
+            ],
+            "label": "w Managemen"
+          },
+          {
+            "id": "n18",
+            "box": [
+              325,
+              3945,
+              475,
+              4033
+            ],
+            "label": "Storyboarding"
+          }
+        ],
+        "edges": [
+          [
+            "n1",
+            "n2"
+          ],
+          [
+            "n4",
+            "n5"
+          ],
+          [
+            "n5",
+            "n4"
+          ],
+          [
+            "n9",
+            "n10"
+          ],
+          [
+            "n10",
+            "n9"
+          ],
+          [
+            "n12",
+            "n13"
+          ],
+          [
+            "n13",
+            "n12"
+          ],
+          [
+            "n16",
+            "n17"
+          ],
+          [
+            "n17",
+            "n16"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/diagrams/graph_hard/diagrams_232",
+      "renderer": "diagrams",
+      "difficulty": "hard",
+      "image_sha256": "2e21199a1ef96910b7901b5c19b0f28240e31b5c24d28331c0c2a6b08e37763a",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              2296,
+              378,
+              2450,
+              456
+            ],
+            "label": "ser Provisionin"
+          },
+          {
+            "id": "n2",
+            "box": [
+              2939,
+              378,
+              3096,
+              456
+            ],
+            "label": "erifiable Credentia"
+          },
+          {
+            "id": "n3",
+            "box": [
+              644,
+              758,
+              780,
+              845
+            ],
+            "label": "ntity as a Servi"
+          },
+          {
+            "id": "n4",
+            "box": [
+              891,
+              819,
+              1047,
+              902
+            ],
+            "label": "cial Login Integrati-"
+          },
+          {
+            "id": "n5",
+            "box": [
+              3589,
+              954,
+              3735,
+              1036
+            ],
+            "label": "kchain_based Id"
+          },
+          {
+            "id": "n6",
+            "box": [
+              3849,
+              954,
+              3995,
+              1036
+            ],
+            "label": "I Security for Ide"
+          },
+          {
+            "id": "n7",
+            "box": [
+              2700,
+              969,
+              2814,
+              1046
+            ],
+            "label": "Detection in Ic"
+          },
+          {
+            "id": "n8",
+            "box": [
+              2960,
+              969,
+              3074,
+              1046
+            ],
+            "label": "Identity Mar"
+          },
+          {
+            "id": "n9",
+            "box": [
+              3199,
+              969,
+              3344,
+              1051
+            ],
+            "label": "De_provisioning ee"
+          },
+          {
+            "id": "n10",
+            "box": [
+              2295,
+              1006,
+              2441,
+              1088
+            ],
+            "label": "KYC Integration"
+          },
+          {
+            "id": "n11",
+            "box": [
+              2036,
+              1012,
+              2191,
+              1089
+            ],
+            "label": "1 dlidentity Man ¢"
+          },
+          {
+            "id": "n12",
+            "box": [
+              1797,
+              1014,
+              1911,
+              1091
+            ],
+            "label": "jentity Proofin"
+          },
+          {
+            "id": "n13",
+            "box": [
+              1151,
+              1016,
+              1296,
+              1098
+            ],
+            "label": "ttribute Managem"
+          },
+          {
+            "id": "n14",
+            "box": [
+              892,
+              1348,
+              1048,
+              1426
+            ],
+            "label": "reat Detection an"
+          },
+          {
+            "id": "n15",
+            "box": [
+              1172,
+              1349,
+              1286,
+              1426
+            ],
+            "label": "tive Authenti"
+          },
+          {
+            "id": "n16",
+            "box": [
+              1516,
+              1361,
+              1673,
+              1416
+            ],
+            "label": "Authorization"
+          },
+          {
+            "id": "n17",
+            "box": [
+              632,
+              1369,
+              788,
+              1408
+            ],
+            "label": "Minimization Prin"
+          }
+        ],
+        "edges": [
+          [
+            "n1",
+            "n2"
+          ],
+          [
+            "n16",
+            "n15"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/graphviz/graph_easy/graphviz_116",
+      "renderer": "graphviz",
+      "difficulty": "easy",
+      "image_sha256": "8a314a45332d04bd1bb127cfbd33d0142b0ec7ee5a3dd5b32bfe5bed6dccd8d5",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              976,
+              4,
+              1330,
+              54
+            ],
+            "label": "Co Propellant Management —>"
+          },
+          {
+            "id": "n2",
+            "box": [
+              1377,
+              4,
+              1750,
+              55
+            ],
+            "label": "‘ Commercial Space Flight Regulation"
+          },
+          {
+            "id": "n3",
+            "box": [
+              1796,
+              4,
+              1967,
+              55
+            ],
+            "label": "Mission Design |"
+          },
+          {
+            "id": "n4",
+            "box": [
+              2510,
+              39,
+              2843,
+              94
+            ],
+            "label": "Extravehicular Activity Planning"
+          },
+          {
+            "id": "n5",
+            "box": [
+              2089,
+              44,
+              2373,
+              94
+            ],
+            "label": "Space Weather Forecasting"
+          },
+          {
+            "id": "n6",
+            "box": [
+              2891,
+              44,
+              3350,
+              94
+            ],
+            "label": "a Rocket Propulsion Development he:"
+          },
+          {
+            "id": "n7",
+            "box": [
+              5,
+              50,
+              289,
+              100
+            ],
+            "label": "C Astronaut Training >"
+          },
+          {
+            "id": "n8",
+            "box": [
+              457,
+              50,
+              922,
+              100
+            ],
+            "label": "Space Tourism Development <-"
+          }
+        ],
+        "edges": [
+          [
+            "n3",
+            "n2"
+          ],
+          [
+            "n5",
+            "n3"
+          ],
+          [
+            "n4",
+            "n5"
+          ],
+          [
+            "n8",
+            "n7"
+          ],
+          [
+            "n6",
+            "n4"
+          ],
+          [
+            "n2",
+            "n1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/graphviz/graph_medium/graphviz_150",
+      "renderer": "graphviz",
+      "difficulty": "medium",
+      "image_sha256": "8b1b95e14515214d6bf7ed0e72a71eecc50a932ee1cd39df92cd84fe76777d58",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              5,
+              29,
+              291,
+              79
+            ],
+            "label": "Ground Operations"
+          },
+          {
+            "id": "n2",
+            "box": [
+              2338,
+              49,
+              2653,
+              99
+            ],
+            "label": "Unmanned Systems Operation"
+          },
+          {
+            "id": "n3",
+            "box": [
+              339,
+              60,
+              612,
+              109
+            ],
+            "label": "Cyber Warfare Operations °"
+          },
+          {
+            "id": "n4",
+            "box": [
+              2867,
+              68,
+              3030,
+              119
+            ],
+            "label": "' Air Operations"
+          },
+          {
+            "id": "n5",
+            "box": [
+              3886,
+              78,
+              4110,
+              128
+            ],
+            "label": "- . . . ~ Basic Training"
+          },
+          {
+            "id": "n6",
+            "box": [
+              664,
+              110,
+              961,
+              160
+            ],
+            "label": "— Naval Operations"
+          },
+          {
+            "id": "n7",
+            "box": [
+              1013,
+              110,
+              1406,
+              160
+            ],
+            "label": "Supply Chain Management"
+          },
+          {
+            "id": "n8",
+            "box": [
+              1454,
+              110,
+              1645,
+              165
+            ],
+            "label": "Logistics Support"
+          },
+          {
+            "id": "n9",
+            "box": [
+              3502,
+              122,
+              3835,
+              172
+            ],
+            "label": "Demobilization"
+          },
+          {
+            "id": "n10",
+            "box": [
+              3249,
+              125,
+              3451,
+              175
+            ],
+            "label": "Electronic Warfare"
+          },
+          {
+            "id": "n11",
+            "box": [
+              1696,
+              177,
+              1979,
+              227
+            ],
+            "label": "Veteran Support"
+          },
+          {
+            "id": "n12",
+            "box": [
+              2111,
+              268,
+              2290,
+              323
+            ],
+            "label": "Force Projection"
+          },
+          {
+            "id": "n13",
+            "box": [
+              2397,
+              273,
+              2594,
+              323
+            ],
+            "label": "Surveillance"
+          },
+          {
+            "id": "n14",
+            "box": [
+              2778,
+              273,
+              3119,
+              323
+            ],
+            "label": "Peacekeeping Missions"
+          }
+        ],
+        "edges": [
+          [
+            "n1",
+            "n2"
+          ],
+          [
+            "n2",
+            "n5"
+          ],
+          [
+            "n2",
+            "n4"
+          ],
+          [
+            "n4",
+            "n10"
+          ],
+          [
+            "n8",
+            "n5"
+          ],
+          [
+            "n6",
+            "n7"
+          ],
+          [
+            "n10",
+            "n9"
+          ],
+          [
+            "n8",
+            "n10"
+          ],
+          [
+            "n14",
+            "n5"
+          ],
+          [
+            "n12",
+            "n13"
+          ],
+          [
+            "n13",
+            "n14"
+          ],
+          [
+            "n11",
+            "n12"
+          ],
+          [
+            "n1",
+            "n3"
+          ],
+          [
+            "n7",
+            "n2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/graphviz/graph_hard/graphviz_196",
+      "renderer": "graphviz",
+      "difficulty": "hard",
+      "image_sha256": "e9204726fd70881835d732ffca1a80660ce8e44090ba16b8b082cba5d7e8aa2f",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              2630,
+              119,
+              2869,
+              169
+            ],
+            "label": "Blockchain Integration"
+          },
+          {
+            "id": "n2",
+            "box": [
+              3038,
+              119,
+              3399,
+              169
+            ],
+            "label": "Smart Contract Auditing"
+          },
+          {
+            "id": "n3",
+            "box": [
+              3582,
+              119,
+              3888,
+              169
+            ],
+            "label": "Community Building"
+          },
+          {
+            "id": "n4",
+            "box": [
+              4173,
+              119,
+              4329,
+              169
+            ],
+            "label": "Yield Farming"
+          },
+          {
+            "id": "n5",
+            "box": [
+              5,
+              170,
+              590,
+              219
+            ],
+            "label": "Decentralized Autonomous Organizations"
+          },
+          {
+            "id": "n6",
+            "box": [
+              638,
+              170,
+              901,
+              219
+            ],
+            "label": "Mining Algorithm Design"
+          },
+          {
+            "id": "n7",
+            "box": [
+              6283,
+              182,
+              6643,
+              231
+            ],
+            "label": "Venture Capital Funding"
+          },
+          {
+            "id": "n8",
+            "box": [
+              2220,
+              203,
+              2462,
+              253
+            ],
+            "label": "Cold Storage Solutions"
+          },
+          {
+            "id": "n9",
+            "box": [
+              949,
+              226,
+              1154,
+              275
+            ],
+            "label": "Cross_chain Swaps"
+          },
+          {
+            "id": "n10",
+            "box": [
+              1208,
+              226,
+              1730,
+              275
+            ],
+            "label": "Tax Reporting for Crypto :"
+          },
+          {
+            "id": "n11",
+            "box": [
+              3096,
+              262,
+              3341,
+              317
+            ],
+            "label": "Transaction Processing"
+          },
+          {
+            "id": "n12",
+            "box": [
+              2617,
+              267,
+              2882,
+              317
+            ],
+            "label": "Web3 Integration"
+          },
+          {
+            "id": "n13",
+            "box": [
+              3617,
+              267,
+              3852,
+              317
+            ],
+            "label": "Portfolio Management"
+          },
+          {
+            "id": "n14",
+            "box": [
+              4157,
+              267,
+              4345,
+              317
+            ],
+            "label": "Exchange Listing"
+          },
+          {
+            "id": "n15",
+            "box": [
+              4988,
+              282,
+              5340,
+              331
+            ],
+            "label": "KYC or AML Procedures ~ -."
+          },
+          {
+            "id": "n16",
+            "box": [
+              1944,
+              295,
+              2173,
+              345
+            ],
+            "label": "GameFi Development"
+          },
+          {
+            "id": "n17",
+            "box": [
+              5399,
+              311,
+              5750,
+              361
+            ],
+            "label": "“o Key Management"
+          },
+          {
+            "id": "n18",
+            "box": [
+              4116,
+              338,
+              4385,
+              389
+            ],
+            "label": "Interoperability Solutions"
+          },
+          {
+            "id": "n19",
+            "box": [
+              2510,
+              339,
+              2989,
+              389
+            ],
+            "label": "i Lending and Borrowing Protocols"
+          },
+          {
+            "id": "n20",
+            "box": [
+              3042,
+              339,
+              3395,
+              389
+            ],
+            "label": "Blockchain Explorers"
+          },
+          {
+            "id": "n21",
+            "box": [
+              3640,
+              339,
+              3830,
+              389
+            ],
+            "label": "Fraud Prevention"
+          },
+          {
+            "id": "n22",
+            "box": [
+              4432,
+              339,
+              4799,
+              389
+            ],
+            "label": "Initial Exchange Offering"
+          },
+          {
+            "id": "n23",
+            "box": [
+              5946,
+              372,
+              6235,
+              422
+            ],
+            "label": "Airdrop Campaigns"
+          },
+          {
+            "id": "n24",
+            "box": [
+              6691,
+              536,
+              6985,
+              586
+            ],
+            "label": "Hot Wallet Security"
+          }
+        ],
+        "edges": [
+          [
+            "n4",
+            "n7"
+          ],
+          [
+            "n1",
+            "n2"
+          ],
+          [
+            "n2",
+            "n3"
+          ],
+          [
+            "n8",
+            "n1"
+          ],
+          [
+            "n6",
+            "n8"
+          ],
+          [
+            "n8",
+            "n15"
+          ],
+          [
+            "n5",
+            "n24"
+          ],
+          [
+            "n23",
+            "n7"
+          ],
+          [
+            "n8",
+            "n12"
+          ],
+          [
+            "n16",
+            "n8"
+          ],
+          [
+            "n12",
+            "n11"
+          ],
+          [
+            "n11",
+            "n13"
+          ],
+          [
+            "n14",
+            "n15"
+          ],
+          [
+            "n20",
+            "n21"
+          ],
+          [
+            "n21",
+            "n18"
+          ],
+          [
+            "n18",
+            "n22"
+          ],
+          [
+            "n19",
+            "n20"
+          ],
+          [
+            "n6",
+            "n9"
+          ],
+          [
+            "n3",
+            "n4"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/mermaid/graph_easy/mermaid_257",
+      "renderer": "mermaid",
+      "difficulty": "easy",
+      "image_sha256": "61d12034e75b667d5d727ffed9f9df0c96795d9572218e12d0483d1518ecf1c0",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              743,
+              10,
+              1095,
+              117
+            ],
+            "label": "Social Connection Enhancement"
+          },
+          {
+            "id": "n2",
+            "box": [
+              1247,
+              26,
+              1520,
+              101
+            ],
+            "label": "Environmental Wellness"
+          },
+          {
+            "id": "n3",
+            "box": [
+              1678,
+              26,
+              1842,
+              101
+            ],
+            "label": "Digital Detox"
+          },
+          {
+            "id": "n4",
+            "box": [
+              1908,
+              26,
+              2128,
+              101
+            ],
+            "label": "Nutrition Guidance"
+          },
+          {
+            "id": "n5",
+            "box": [
+              3434,
+              38,
+              3725,
+              82
+            ],
+            "label": ""
+          },
+          {
+            "id": "n6",
+            "box": [
+              3434,
+              63,
+              3725,
+              188
+            ],
+            "label": "Proactive Health Management"
+          },
+          {
+            "id": "n7",
+            "box": [
+              631,
+              64,
+              712,
+              81
+            ],
+            "label": "HWVuUloud"
+          },
+          {
+            "id": "n8",
+            "box": [
+              354,
+              76,
+              600,
+              150
+            ],
+            "label": "Aromatherapy Usage"
+          },
+          {
+            "id": "n9",
+            "box": [
+              2698,
+              76,
+              2953,
+              150
+            ],
+            "label": "Gratitude Practice"
+          },
+          {
+            "id": "n10",
+            "box": [
+              10,
+              86,
+              288,
+              140
+            ],
+            "label": "Physical Activity Planning"
+          },
+          {
+            "id": "n11",
+            "box": [
+              2282,
+              86,
+              2558,
+              140
+            ],
+            "label": "Alternative Therapies"
+          },
+          {
+            "id": "n12",
+            "box": [
+              3018,
+              86,
+              3262,
+              140
+            ],
+            "label": "Breathwork Exercises"
+          },
+          {
+            "id": "n13",
+            "box": [
+              3865,
+              86,
+              3942,
+              140
+            ],
+            "label": "start"
+          }
+        ],
+        "edges": [
+          [
+            "n1",
+            "n7"
+          ],
+          [
+            "n2",
+            "n1"
+          ],
+          [
+            "n4",
+            "n3"
+          ],
+          [
+            "n12",
+            "n9"
+          ],
+          [
+            "n8",
+            "n11"
+          ],
+          [
+            "n13",
+            "n6"
+          ],
+          [
+            "n7",
+            "n8"
+          ],
+          [
+            "n3",
+            "n2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/mermaid/graph_medium/mermaid_283",
+      "renderer": "mermaid",
+      "difficulty": "medium",
+      "image_sha256": "61d01aa8456f023b488360baa31e7ec8aadfb430b8a9a6e1450a5aede06e3b92",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              1710,
+              15,
+              1822,
+              94
+            ],
+            "label": "start"
+          },
+          {
+            "id": "n2",
+            "box": [
+              1552,
+              240,
+              1980,
+              366
+            ],
+            "label": "Behavioral Economics in Policy"
+          },
+          {
+            "id": "n3",
+            "box": [
+              1610,
+              464,
+              1921,
+              572
+            ],
+            "label": "Legal Review"
+          },
+          {
+            "id": "n4",
+            "box": [
+              1375,
+              671,
+              1850,
+              779
+            ],
+            "label": "Interagency Coordination"
+          },
+          {
+            "id": "n5",
+            "box": [
+              1380,
+              877,
+              1805,
+              985
+            ],
+            "label": "Problem Identification"
+          },
+          {
+            "id": "n6",
+            "box": [
+              2007,
+              917,
+              2036,
+              946
+            ],
+            "label": "a"
+          },
+          {
+            "id": "n7",
+            "box": [
+              1470,
+              1083,
+              1928,
+              1240
+            ],
+            "label": "Implementation Plan Development"
+          },
+          {
+            "id": "n8",
+            "box": [
+              666,
+              1339,
+              1166,
+              1838
+            ],
+            "label": "Data Visualization for Policy"
+          },
+          {
+            "id": "n9",
+            "box": [
+              709,
+              1937,
+              1123,
+              2046
+            ],
+            "label": "Local Government Policy"
+          },
+          {
+            "id": "n10",
+            "box": [
+              732,
+              2145,
+              1100,
+              2512
+            ],
+            "label": "Presentation Skills"
+          },
+          {
+            "id": "n11",
+            "box": [
+              1402,
+              2303,
+              1428,
+              2354
+            ],
+            "label": "2S"
+          },
+          {
+            "id": "n12",
+            "box": [
+              607,
+              2661,
+              1159,
+              3211
+            ],
+            "label": "Recommendation Formulation"
+          },
+          {
+            "id": "n13",
+            "box": [
+              1254,
+              2910,
+              1280,
+              2961
+            ],
+            "label": "2"
+          },
+          {
+            "id": "n14",
+            "box": [
+              904,
+              3310,
+              1229,
+              3389
+            ],
+            "label": "Impact Assessment"
+          },
+          {
+            "id": "n15",
+            "box": [
+              538,
+              3535,
+              1401,
+              3790
+            ],
+            "label": "National Policy Development"
+          },
+          {
+            "id": "n16",
+            "box": [
+              86,
+              3584,
+              468,
+              3663
+            ],
+            "label": "Qualitative Analysis"
+          },
+          {
+            "id": "n17",
+            "box": [
+              1989,
+              3584,
+              2093,
+              3663
+            ],
+            "label": "| end"
+          },
+          {
+            "id": "n18",
+            "box": [
+              282,
+              3761,
+              833,
+              3888
+            ],
+            "label": "Regulatory Impact Assessment"
+          }
+        ],
+        "edges": [
+          [
+            "n3",
+            "n6"
+          ],
+          [
+            "n4",
+            "n5"
+          ],
+          [
+            "n6",
+            "n17"
+          ],
+          [
+            "n11",
+            "n5"
+          ],
+          [
+            "n7",
+            "n17"
+          ],
+          [
+            "n11",
+            "n15"
+          ],
+          [
+            "n13",
+            "n10"
+          ],
+          [
+            "n13",
+            "n14"
+          ],
+          [
+            "n12",
+            "n14"
+          ],
+          [
+            "n15",
+            "n17"
+          ],
+          [
+            "n14",
+            "n17"
+          ],
+          [
+            "n9",
+            "n10"
+          ],
+          [
+            "n11",
+            "n8"
+          ],
+          [
+            "n7",
+            "n8"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/mermaid/graph_hard/mermaid_350",
+      "renderer": "mermaid",
+      "difficulty": "hard",
+      "image_sha256": "af09e637849872e463c928e80b775f18e2b2a739a67e49669bb7401da533eb09",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              2180,
+              65,
+              2536,
+              125
+            ],
+            "label": ""
+          },
+          {
+            "id": "n2",
+            "box": [
+              2365,
+              380,
+              2566,
+              425
+            ],
+            "label": ""
+          },
+          {
+            "id": "n3",
+            "box": [
+              2365,
+              407,
+              2566,
+              525
+            ],
+            "label": "Neuroethics"
+          },
+          {
+            "id": "n4",
+            "box": [
+              145,
+              413,
+              401,
+              492
+            ],
+            "label": "Brain Mapping"
+          },
+          {
+            "id": "n5",
+            "box": [
+              2399,
+              573,
+              2465,
+              623
+            ],
+            "label": "regu"
+          },
+          {
+            "id": "n6",
+            "box": [
+              2466,
+              573,
+              2533,
+              623
+            ],
+            "label": "lates"
+          },
+          {
+            "id": "n7",
+            "box": [
+              237,
+              671,
+              668,
+              780
+            ],
+            "label": "Cellular Neuroscience"
+          },
+          {
+            "id": "n8",
+            "box": [
+              2235,
+              671,
+              2696,
+              780
+            ],
+            "label": "Neurofeedback Therapy"
+          },
+          {
+            "id": "n9",
+            "box": [
+              879,
+              878,
+              1397,
+              1034
+            ],
+            "label": "Gene Therapy for Neurological Disorders"
+          },
+          {
+            "id": "n10",
+            "box": [
+              2207,
+              878,
+              2725,
+              1034
+            ],
+            "label": "Developmental Neuroscience"
+          },
+          {
+            "id": "n11",
+            "box": [
+              223,
+              902,
+              682,
+              1010
+            ],
+            "label": "Motor Control Research"
+          },
+          {
+            "id": "n12",
+            "box": [
+              2362,
+              1132,
+              2568,
+              1183
+            ],
+            "label": "behavior_links"
+          },
+          {
+            "id": "n13",
+            "box": [
+              1228,
+              1232,
+              1780,
+              1783
+            ],
+            "label": "Computational Neuroscience A"
+          },
+          {
+            "id": "n14",
+            "box": [
+              1199,
+              1832,
+              1449,
+              1883
+            ],
+            "label": "ethical_ considers"
+          },
+          {
+            "id": "n15",
+            "box": [
+              1555,
+              1931,
+              2015,
+              2057
+            ],
+            "label": "Drug Development for Brain Disorders"
+          },
+          {
+            "id": "n16",
+            "box": [
+              1434,
+              2105,
+              1486,
+              2156
+            ],
+            "label": "stuc"
+          },
+          {
+            "id": "n17",
+            "box": [
+              1487,
+              2105,
+              1539,
+              2156
+            ],
+            "label": "lies"
+          },
+          {
+            "id": "n18",
+            "box": [
+              1584,
+              2203,
+              1987,
+              2312
+            ],
+            "label": "Molecular Neuroscience"
+          },
+          {
+            "id": "n19",
+            "box": [
+              1566,
+              2410,
+              2085,
+              2567
+            ],
+            "label": "Transcranial Magnetic Stimulation"
+          },
+          {
+            "id": "n20",
+            "box": [
+              1175,
+              2412,
+              1455,
+              2665
+            ],
+            "label": "—"
+          },
+          {
+            "id": "n21",
+            "box": [
+              1158,
+              2473,
+              1189,
+              2504
+            ],
+            "label": ""
+          },
+          {
+            "id": "n22",
+            "box": [
+              1156,
+              2665,
+              1585,
+              2792
+            ],
+            "label": "Sensory Perception Research"
+          },
+          {
+            "id": "n23",
+            "box": [
+              1235,
+              2890,
+              1506,
+              2969
+            ],
+            "label": "Neuroinformatics"
+          },
+          {
+            "id": "n24",
+            "box": [
+              1770,
+              2914,
+              1801,
+              2945
+            ],
+            "label": ""
+          },
+          {
+            "id": "n25",
+            "box": [
+              1197,
+              3067,
+              1583,
+              3176
+            ],
+            "label": "Systems Neuroscience"
+          },
+          {
+            "id": "n26",
+            "box": [
+              1721,
+              3096,
+              1850,
+              3147
+            ],
+            "label": "analyzes"
+          },
+          {
+            "id": "n27",
+            "box": [
+              1497,
+              3274,
+              1609,
+              3353
+            ],
+            "label": "start _"
+          }
+        ],
+        "edges": [
+          [
+            "n7",
+            "n4"
+          ],
+          [
+            "n5",
+            "n3"
+          ],
+          [
+            "n10",
+            "n8"
+          ],
+          [
+            "n21",
+            "n9"
+          ],
+          [
+            "n13",
+            "n9"
+          ],
+          [
+            "n1",
+            "n19"
+          ],
+          [
+            "n16",
+            "n13"
+          ],
+          [
+            "n18",
+            "n15"
+          ],
+          [
+            "n16",
+            "n20"
+          ],
+          [
+            "n20",
+            "n18"
+          ],
+          [
+            "n25",
+            "n24"
+          ],
+          [
+            "n2",
+            "n19"
+          ],
+          [
+            "n16",
+            "n18"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/plantuml/graph_easy/plantuml_329",
+      "renderer": "plantuml",
+      "difficulty": "easy",
+      "image_sha256": "a155e325ebca5bbd13fd90163d17314e4565f077f5f7bafcabdbaa2602163a7b",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              1642,
+              8,
+              1883,
+              64
+            ],
+            "label": "IPN INNO ANA NINN NN } Automated Content Tagging + AAA An TAA. AAD"
+          },
+          {
+            "id": "n2",
+            "box": [
+              1998,
+              13,
+              2182,
+              57
+            ],
+            "label": "© Chatbot Development >"
+          },
+          {
+            "id": "n3",
+            "box": [
+              315,
+              45,
+              370,
+              69
+            ],
+            "label": ""
+          },
+          {
+            "id": "n4",
+            "box": [
+              1127,
+              45,
+              1182,
+              69
+            ],
+            "label": ""
+          },
+          {
+            "id": "n5",
+            "box": [
+              763,
+              50,
+              945,
+              73
+            ],
+            "label": ""
+          },
+          {
+            "id": "n6",
+            "box": [
+              2307,
+              51,
+              2362,
+              75
+            ],
+            "label": ""
+          },
+          {
+            "id": "n7",
+            "box": [
+              15,
+              59,
+              247,
+              99
+            ],
+            "label": "Lemmatization or Stemming"
+          },
+          {
+            "id": "n8",
+            "box": [
+              2702,
+              60,
+              2862,
+              100
+            ],
+            "label": "rare Cigneltionion § Pont Chassifivation |}"
+          },
+          {
+            "id": "n9",
+            "box": [
+              315,
+              66,
+              495,
+              103
+            ],
+            "label": "Vector Space Models"
+          },
+          {
+            "id": "n10",
+            "box": [
+              1127,
+              66,
+              1337,
+              103
+            ],
+            "label": "Legal Document Analysis"
+          },
+          {
+            "id": "n11",
+            "box": [
+              2307,
+              72,
+              2602,
+              109
+            ],
+            "label": "Language Translation for Text Mining"
+          }
+        ],
+        "edges": [
+          [
+            "n1",
+            "n2"
+          ],
+          [
+            "n2",
+            "n6"
+          ],
+          [
+            "n11",
+            "n8"
+          ],
+          [
+            "n11",
+            "n10"
+          ],
+          [
+            "n7",
+            "n9"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/plantuml/graph_medium/plantuml_149",
+      "renderer": "plantuml",
+      "difficulty": "medium",
+      "image_sha256": "34bb61d4bc54ed54b085f34a77c1850d44f1c46a41218720a3622540011ccaf0",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              335,
+              5,
+              489,
+              43
+            ],
+            "label": "{Logistics Support"
+          },
+          {
+            "id": "n2",
+            "box": [
+              76,
+              394,
+              280,
+              433
+            ],
+            "label": "Equipment Maintenance"
+          },
+          {
+            "id": "n3",
+            "box": [
+              126,
+              517,
+              284,
+              556
+            ],
+            "label": "Space Operations"
+          },
+          {
+            "id": "n4",
+            "box": [
+              156,
+              754,
+              264,
+              777
+            ],
+            "label": ""
+          },
+          {
+            "id": "n5",
+            "box": [
+              203,
+              877,
+              377,
+              916
+            ],
+            "label": "Rules of Engagement"
+          },
+          {
+            "id": "n6",
+            "box": [
+              223,
+              1154,
+              471,
+              1196
+            ],
+            "label": "Military Strategy Development”"
+          },
+          {
+            "id": "n7",
+            "box": [
+              228,
+              1378,
+              466,
+              1433
+            ],
+            "label": "nnn OO oa, (Unmanned Systems Operation)"
+          },
+          {
+            "id": "n8",
+            "box": [
+              274,
+              1633,
+              329,
+              1657
+            ],
+            "label": ""
+          },
+          {
+            "id": "n9",
+            "box": [
+              274,
+              1654,
+              420,
+              1690
+            ],
+            "label": "Medical Support"
+          },
+          {
+            "id": "n10",
+            "box": [
+              283,
+              1889,
+              451,
+              1943
+            ],
+            "label": "(ONIONS NNN NN > Electronic Warfare A"
+          },
+          {
+            "id": "n11",
+            "box": [
+              265,
+              1996,
+              487,
+              2045
+            ],
+            "label": "=] Civil_Military Cooperation"
+          },
+          {
+            "id": "n12",
+            "box": [
+              380,
+              2104,
+              538,
+              2152
+            ],
+            "label": "eae) + Chaplain Services AAA AAA ALAA,"
+          }
+        ],
+        "edges": [
+          [
+            "n2",
+            "n1"
+          ],
+          [
+            "n1",
+            "n12"
+          ],
+          [
+            "n1",
+            "n5"
+          ],
+          [
+            "n4",
+            "n5"
+          ],
+          [
+            "n10",
+            "n11"
+          ],
+          [
+            "n11",
+            "n12"
+          ],
+          [
+            "n5",
+            "n12"
+          ],
+          [
+            "n2",
+            "n3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "test/plantuml/graph_hard/plantuml_21",
+      "renderer": "plantuml",
+      "difficulty": "hard",
+      "image_sha256": "572e6d8b46668fdd2f0691210fd07fec39959a007fa489af805e115fb8868ab8",
+      "candidate": {
+        "nodes": [
+          {
+            "id": "n1",
+            "box": [
+              1539,
+              46,
+              1746,
+              95
+            ],
+            "label": "Oil and Gas Exploration"
+          },
+          {
+            "id": "n2",
+            "box": [
+              622,
+              56,
+              817,
+              95
+            ],
+            "label": "Wind Turbine Monitoring"
+          },
+          {
+            "id": "n3",
+            "box": [
+              2078,
+              62,
+              2275,
+              98
+            ],
+            "label": "Energy Market Analysis"
+          },
+          {
+            "id": "n4",
+            "box": [
+              3897,
+              350,
+              4080,
+              394
+            ],
+            "label": "Cybersecurity for Grid > canis ea"
+          },
+          {
+            "id": "n5",
+            "box": [
+              2692,
+              370,
+              2913,
+              419
+            ],
+            "label": "Circuit Breaker Operation"
+          },
+          {
+            "id": "n6",
+            "box": [
+              641,
+              423,
+              696,
+              447
+            ],
+            "label": ""
+          },
+          {
+            "id": "n7",
+            "box": [
+              1311,
+              426,
+              1443,
+              468
+            ],
+            "label": "Power Backup"
+          },
+          {
+            "id": "n8",
+            "box": [
+              3707,
+              426,
+              3839,
+              462
+            ],
+            "label": "Alert Dispatch"
+          },
+          {
+            "id": "n9",
+            "box": [
+              641,
+              444,
+              798,
+              480
+            ],
+            "label": "Demand Forecast"
+          },
+          {
+            "id": "n10",
+            "box": [
+              1867,
+              472,
+              2019,
+              514
+            ],
+            "label": "Load Distrituution”?"
+          },
+          {
+            "id": "n11",
+            "box": [
+              877,
+              558,
+              1042,
+              607
+            ],
+            "label": "PONENT NG Ng NN, c . 7 Voltage Regulation g we AAA AAAA AR AS"
+          },
+          {
+            "id": "n12",
+            "box": [
+              6,
+              567,
+              181,
+              606
+            ],
+            "label": "Consumption Logging"
+          },
+          {
+            "id": "n13",
+            "box": [
+              242,
+              567,
+              438,
+              606
+            ],
+            "label": "Regulatory Compliance"
+          },
+          {
+            "id": "n14",
+            "box": [
+              1275,
+              567,
+              1468,
+              606
+            ],
+            "label": "Solar Panel Installation"
+          },
+          {
+            "id": "n15",
+            "box": [
+              3398,
+              618,
+              3525,
+              657
+            ],
+            "label": "Load Shedding"
+          }
+        ],
+        "edges": [
+          [
+            "n1",
+            "n3"
+          ],
+          [
+            "n8",
+            "n4"
+          ],
+          [
+            "n5",
+            "n8"
+          ],
+          [
+            "n15",
+            "n8"
+          ],
+          [
+            "n15",
+            "n12"
+          ],
+          [
+            "n9",
+            "n7"
+          ],
+          [
+            "n2",
+            "n4"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+flowchart TD
+    n1["Edit"]
+    n2["Send"]
+    n3["Parse"]
+    n4["Open"]
+    n5["Start"]
+    n6["Fetch"]
+    n7["Build"]
+    n8["Clean"]
+    n2 --> n1
+    n4 --> n3
+    n5 --> n4
+    n7 --> n6
+    n6 --> n5
+    n3 --> n2
+    n3 --> n1
