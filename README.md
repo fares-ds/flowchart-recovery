@@ -8,6 +8,7 @@ Turn a flowchart from a process manual or runbook into editable Mermaid and grap
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/flowchart-recovery-preview.jpg">
+  <source type="image/webp" srcset="docs/media/flowchart-recovery.webp">
   <img src="docs/media/flowchart-recovery.gif" alt="A flowchart screenshot is uploaded, recovered as Mermaid, edited from a vertical to a horizontal layout, and downloaded.">
 </picture>
 
